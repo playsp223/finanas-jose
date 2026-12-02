@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="fj-build" content="4"><meta name="fj-versao" content="0.04">
+<meta name="fj-build" content="5"><meta name="fj-versao" content="0.05">
 <!-- Versão: a cada versão nova, suba os dois números acima. O app baixa do GitHub a mais nova e o sw.js passa a abrir por ela. -->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#120C24">
@@ -721,6 +721,33 @@ body{letter-spacing:-.01em}
 @keyframes tela-sai-t{to{transform:translateX(26%);opacity:0}}
 @keyframes tela-entra-t{from{transform:translateX(-60%);opacity:0}}
 main.entra.vt .view:not([hidden]) > *{animation:none}
+/* v0.05: cartões Amex, Itaú e Porto + confirmação rápida da voz */
+.cc.v-amex{background:linear-gradient(140deg,#3D9BEF,#016FD0 55%,#0A4EA3) !important;color:#FFFFFF}
+.cc.v-itau{background:linear-gradient(140deg,#FF8F26,#EC7000 55%,#C45600) !important;color:#FFFFFF}
+.cc.v-porto{background:linear-gradient(140deg,#2A76FF,#0046C0 55%,#002E86) !important;color:#FFFFFF}
+.cc.v-amex,.cc.v-itau,.cc.v-porto{box-shadow:0 14px 30px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.45)}
+.cc.v-amex::before,.cc.v-itau::before,.cc.v-porto::before{background:linear-gradient(120deg,rgba(255,255,255,.28),rgba(255,255,255,0) 45%)}
+.cc.v-amex .chip,.cc.v-itau .chip,.cc.v-porto .chip{left:8%;top:34%;background:linear-gradient(135deg,#F2F2EE,#BDBDB6);box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.cc.v-amex .nm,.cc.v-itau .nm,.cc.v-porto .nm{left:8%;bottom:12%;font-weight:600;letter-spacing:.04em;font-size:clamp(9px,4.2cqw,15px);max-width:84%}
+.cc .marca{position:absolute;right:7%;top:11%;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1}
+.cc .marca b{font-weight:900}
+.cc.v-amex .marca{width:25%;aspect-ratio:1;background:#FFFFFF;color:#016FD0;border-radius:9%;font-size:clamp(3px,3.3cqw,11px);letter-spacing:.01em;line-height:1.15}
+.cc.v-itau .marca{width:21%;aspect-ratio:1;background:#003399;color:#FFE600;border-radius:24%;font-size:clamp(5px,6.6cqw,22px);letter-spacing:-.05em}
+.cc.v-porto .marca{color:#FFFFFF;font-size:clamp(7px,8.4cqw,28px);letter-spacing:-.05em;top:13%}
+.rc .mini.cc.v-amex,.rc .mini.cc.v-itau,.rc .mini.cc.v-porto,.ctl .cc.v-amex,.ctl .cc.v-itau,.ctl .cc.v-porto{box-shadow:0 3px 8px rgba(0,0,0,.2)}
+.rc .mini.cc .chip,.ctl .cc.v-amex .chip,.ctl .cc.v-itau .chip,.ctl .cc.v-porto .chip{top:38%}
+.okx{display:flex;justify-content:center;gap:30px;margin:8px 0 4px}
+.okx button{width:70px;height:70px;border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;transition:transform .2s var(--spring)}
+.okx button:active{transform:scale(.88)}
+.okx .i{width:30px;height:30px;stroke-width:2.6}
+.okx .nao{background:var(--ctl);color:var(--danger)}
+.okx .sim{background:#249B45;color:#FFFFFF;box-shadow:0 10px 24px rgba(36,155,69,.4);animation:sim-pulso 1.8s ease-in-out infinite}
+.okx .sim:disabled{opacity:.35;animation:none;box-shadow:none}
+@keyframes sim-pulso{50%{box-shadow:0 10px 30px rgba(36,155,69,.6),0 0 0 10px rgba(36,155,69,.14)}}
+.ent.conf{text-align:center;animation:sobe .4s var(--ios) both}
+.ent.conf .big{font-size:40px}
+.ent.conf .det{font-size:15px}
+@media (prefers-reduced-motion: reduce){.okx .sim,.ent.conf{animation:none}}
 /* v0.04: abertura sem moeda (o app "abre" crescendo, como no iPhone), teclas da trava entrando, Total das empresas */
 #splash .sp-nome{font-size:30px;font-weight:800;letter-spacing:-.04em;color:var(--fg);animation:sp-nome .5s var(--ios) both}
 @keyframes sp-nome{from{opacity:0;transform:scale(.86)}}
@@ -879,7 +906,7 @@ function fresh(){
   return {
     v:1, em:0,
     fontes:[{ id:'f1', nome:'Emprego 1' }, { id:'f2', nome:'Emprego 2' }],
-    cartoes:[{ id:'c1', nome:'Cartão 1', cor:0, tipo:'credito', fecha:null }, { id:'c2', nome:'Cartão 2', cor:1, tipo:'credito', fecha:null }, { id:'conta', nome:'Conta (débito / Pix)', cor:4, tipo:'conta', fecha:null }],
+    cartoes:[{ id:'c1', nome:'Amex', cor:1, tipo:'credito', fecha:null, visual:'amex' }, { id:'c2', nome:'Itaú', cor:2, tipo:'credito', fecha:null, visual:'itau' }, { id:'c3', nome:'Porto', cor:1, tipo:'credito', fecha:null, visual:'porto' }, { id:'conta', nome:'Conta (débito / Pix)', cor:4, tipo:'conta', fecha:null }],
     receitas:[], gastos:[], pagamentos:[], saldos:[], favs:[], fixos:[], fixosFeitos:{}, guardados:[], pagFatura:[], meta:{ tipo:'valor', valor:0, pct:10 },
     irmao:{ nome:'Irmão', zap:'', pix:'' },
     cats:CATS.slice(), ult:{ cartao:'c1' }
@@ -894,6 +921,10 @@ function normalize(o){
   o.irmao = Object.assign({}, d.irmao, o.irmao || {}); o.ult = Object.assign({}, d.ult, o.ult || {});
   o.em = +o.em || 0; o.v = 1;
   if (!o.fontes.length) o.fontes = d.fontes; if (!o.cartoes.length) o.cartoes = d.cartoes;
+  { // quem ainda tinha os cartões de exemplo ("Cartão 1" e "Cartão 2") passa a ter Amex, Itaú e Porto
+    const c1 = o.cartoes.find(c => c.id === 'c1' && c.nome === 'Cartão 1'), c2 = o.cartoes.find(c => c.id === 'c2' && c.nome === 'Cartão 2');
+    if (c1) { c1.nome = 'Amex'; c1.visual = 'amex'; } if (c2) { c2.nome = 'Itaú'; c2.visual = 'itau'; }
+    if ((c1 || c2) && !o.cartoes.some(c => c.visual === 'porto' || c.id === 'c3')) { const k = o.cartoes.findIndex(c => c.tipo === 'conta'); o.cartoes.splice(k < 0 ? o.cartoes.length : k, 0, { id:'c3', nome:'Porto', cor:1, tipo:'credito', fecha:null, visual:'porto' }); } }
   { const i = o.cats.indexOf('Comida'); // a categoria "Comida" passou a se chamar "Alimentação"
     if (i >= 0 && !o.cats.includes('Alimentação')) { o.cats[i] = 'Alimentação'; for (const k of ['gastos', 'fixos', 'favs']) for (const x of o[k]) if (x && x.cat === 'Comida') x.cat = 'Alimentação'; } }
   return o;
@@ -913,11 +944,13 @@ const gastosMes = () => S.gastos.filter(inMes);
 const PIX_SVG = '<img src="pix.png" alt="Pix">';
 const CAIXA_X = '<span class="x"><svg viewBox="0 0 100 90"><polygon points="0,0 28,0 100,90 72,90" fill="#1F3B61"/><polygon points="72,0 100,0 58,52 44,34" fill="#F38B00"/><polygon points="0,90 28,90 46,66 32,50" fill="#F38B00"/></svg></span>';
 const NFC = '<span class="nfc"><svg viewBox="0 0 24 24"><path d="M6 8a8 8 0 0 1 0 8M9.5 9.5a4.5 4.5 0 0 1 0 5M13 7a11 11 0 0 1 0 10"/></svg></span>';
-const VISUAIS = { liso:'Cor lisa', caixa:'Caixa Platinum', nu:'Nu business', nuroxo:'Nu roxo' };
-const corVis = c => c.visual === 'caixa' ? '#1F3B61' : (c.visual === 'nu' || c.visual === 'nuroxo') ? '#820AD1' : `var(--h${(c.cor ?? 7) % 8})`;
+const VISUAIS = { liso:'Cor lisa', amex:'Amex', itau:'Itaú', porto:'Porto', caixa:'Caixa Platinum', nu:'Nu business', nuroxo:'Nu roxo' };
+const MARCAS = { amex:'<b>AMERICAN<br>EXPRESS</b>', itau:'<b>Itaú</b>', porto:'<b>Porto</b>' }; // marca desenhada em texto, no canto do cartão
+const corVis = c => c.visual === 'amex' ? '#016FD0' : c.visual === 'itau' ? '#EC7000' : c.visual === 'porto' ? '#0046C0' : c.visual === 'caixa' ? '#1F3B61' : (c.visual === 'nu' || c.visual === 'nuroxo') ? '#820AD1' : `var(--h${(c.cor ?? 7) % 8})`;
 const ccHTML = (c, extra, cls) => {
   const v = VISUAIS[c.visual] && c.visual !== 'liso' ? c.visual : '', nome = esc(c.nome.replace(/\s*\(.*?\)\s*/g, ' ').trim());
   if (c.tipo === 'conta' && !v) return `<div class="cc v-conta ${cls || ''}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5L12 4l9 5.5M5 10v7M9.5 10v7M14.5 10v7M19 10v7M3.5 20h17"/></svg></div>`; // conta não é cartão: ícone de banco
+  if (MARCAS[v]) return `<div class="cc v-${v} ${cls || ''}"><div class="chip"></div><span class="marca">${MARCAS[v]}</span><div class="nm">${nome}</div></div>`;
   if (v === 'caixa') return `<div class="cc v-caixa ${cls || ''}"><div class="nm">${nome}</div><div class="chip"></div>${NFC}${CAIXA_X}</div>`;
   if (v === 'nu' || v === 'nuroxo') return `<div class="cc v-${v} ${cls || ''}"><span class="mc"><i></i><i></i></span><div class="chip"></div><div class="nm">${esc(DONO.nome)}</div><span class="logo">nu</span>${v === 'nu' ? '<span class="biz">business</span>' : ''}</div>`;
   return `<div class="cc ${cls || ''}" style="--ga:var(--g${(c.cor ?? 7) % 8});--gb:var(--h${(c.cor ?? 7) % 8})"><div class="chip"></div><div class="lg">${c.tipo === 'conta' ? 'Conta' : 'Crédito'}</div><div class="nm">${nome}</div><div class="no">${extra || (c.tipo === 'conta' ? 'Débito · Pix' : c.fecha ? 'Fecha dia ' + c.fecha : '')}</div></div>`;
@@ -1746,12 +1779,13 @@ function sheetVoz(){
   Sheet.open(`<div class="hd"><h2>Falar</h2><button type="button" class="x" data-s="fechar" aria-label="Fechar">${I.x}</button></div>
     <div class="voz"><button type="button" class="mic on" data-s="voz-ouvir" aria-label="Ouvir">${I.mic}</button><p class="txt muted" id="v-txt">Ouvindo… fale o lançamento.</p></div>
     <div id="v-ent"></div>
-    <p class="sub" style="text-align:center">Exemplos: "mercado 85 reais no Nubank" · "iFood 32,90 do ${esc(S.irmao.nome)}" · "recebi 3500 do ${esc(S.fontes[0].nome)}" · "saldo 4120 e 50" · "${esc(S.irmao.nome)} me pagou 80" · "fixo aluguel 1200 na conta dia 5"</p>`, { kind:'voz', texto:'', p:null });
+    <p class="sub" id="v-ex" style="text-align:center">Exemplos: "mercado 85 reais no Nubank" · "iFood 32,90 do ${esc(S.irmao.nome)}" · "recebi 3500 do ${esc(S.fontes[0].nome)}" · "saldo 4120 e 50" · "${esc(S.irmao.nome)} me pagou 80" · "fixo aluguel 1200 na conta dia 5"</p>`, { kind:'voz', texto:'', p:null });
   ouvirVoz();
 }
 function ouvirVoz(){
   const st = Sheet.st; if (!st || st.kind !== 'voz') return;
   const txt = () => $('#v-txt'), mic = () => Sheet.box.querySelector('[data-s="voz-ouvir"]');
+  { const ex = $('#v-ex'), bm = Sheet.box.querySelector('.voz .mic'); if (ex) ex.hidden = false; if (bm) bm.hidden = false; }
   const ok = Voz.start(final => { st.texto = final; st.p = entender(final); mostrarEntendido(); }, (k, v) => {
     const el = txt(); if (!el) return;
     if (k === 'ouvindo') { el.textContent = 'Ouvindo… fale o lançamento.'; el.classList.add('muted'); mic().classList.add('on'); }
@@ -1765,10 +1799,12 @@ function mostrarEntendido(){
   const st = Sheet.st; if (!st || !st.p) return; const p = st.p;
   TIPOS.pag = S.irmao.nome + ' pagou';
   $('#v-txt').textContent = '“' + st.texto + '”'; $('#v-txt').classList.remove('muted');
-  $('#v-ent').innerHTML = `<div class="ent"><div class="chips scroll" style="margin:0 -16px;padding:0 16px">${Object.keys(TIPOS).map(k => `<button type="button" class="opt ${p.tipo === k ? 'on' : ''}" data-c="vtipo" data-k="${k}">${esc(TIPOS[k])}</button>`).join('')}</div>
+  { const ex = $('#v-ex'), bm = Sheet.box.querySelector('.voz .mic'); if (ex) ex.hidden = true; if (bm) bm.hidden = true; } // some o microfone e os exemplos: fica só a caixinha de confirmar
+  $('#v-ent').innerHTML = `<div class="ent conf"><div class="chips scroll small" style="margin:0 -16px;padding:0 16px">${Object.keys(TIPOS).map(k => `<button type="button" class="opt ${p.tipo === k ? 'on' : ''}" data-c="vtipo" data-k="${k}">${esc(TIPOS[k])}</button>`).join('')}</div>
     <p class="big ${p.valor < 0 ? 'neg' : ''}">${fmtBig(p.valor)}</p>${resumoEntendido(p)}
-    <div class="btns"><button type="button" class="btn primary" data-s="voz-salvar" ${p.valor ? '' : 'disabled'}>Salvar</button><button type="button" class="btn" data-s="voz-ajustar">Ajustar</button><button type="button" class="btn" data-s="voz-ouvir">${I.mic}Falar de novo</button></div>
-    ${p.valor ? '' : '<p class="sub">Não entendi o valor. Toque em "Ajustar" e digite, ou fale de novo com o valor em reais.</p>'}</div>`;
+    ${p.valor ? '' : '<p class="sub">Não entendi o valor. Toque em "Ajustar" e digite, ou fale de novo com o valor em reais.</p>'}
+    <div class="okx"><button type="button" class="nao" data-s="fechar" aria-label="Cancelar">${I.x}</button><button type="button" class="sim" data-s="voz-salvar" aria-label="Confirmar e lançar" ${p.valor ? '' : 'disabled'}><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>
+    <div class="btns" style="justify-content:center"><button type="button" class="btn sm" data-s="voz-ajustar">Ajustar</button><button type="button" class="btn sm" data-s="voz-ouvir">${I.mic}Falar de novo</button></div></div>`;
 }
 function vozAjustar(p){
   Sheet.close();
@@ -2447,7 +2483,7 @@ const Trava = (() => {
 })();
 function entra(){ const m = document.querySelector('main'); m.classList.remove('entra'); void m.offsetWidth; m.classList.add('entra'); clearTimeout(entra.t); entra.t = setTimeout(() => m.classList.remove('entra'), 900); }
 entra();
-window.__fin = { entender, estado:() => S }; // para testes
+window.__fin = { entender, estado:() => S, vozTeste(t){ const st = Sheet.st; if (st && st.kind === 'voz') { Voz.stop(); st.texto = t; st.p = entender(t); mostrarEntendido(); } } }; // para testes
 render(); gate();
 })();
 </script>
