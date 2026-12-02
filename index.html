@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="fj-build" content="8"><meta name="fj-versao" content="0.08">
+<meta name="fj-build" content="9"><meta name="fj-versao" content="0.09">
 <!-- Versão: a cada versão nova, suba os dois números acima. O app baixa do GitHub a mais nova e o sw.js passa a abrir por ela. -->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#120C24">
@@ -850,6 +850,27 @@ main.entra .emp .t i{animation:cresce .7s var(--ease) both;animation-delay:calc(
 #trava{background:radial-gradient(80% 50% at 0% 0%,rgba(139,92,246,.26),transparent 65%),radial-gradient(70% 45% at 100% 100%,rgba(244,114,182,.14),transparent 65%),linear-gradient(160deg,#0C1320,#090C13)}
 #trava::before{background:radial-gradient(40% 35% at 25% 25%,rgba(167,139,250,.16),transparent 70%),radial-gradient(45% 40% at 80% 78%,rgba(244,114,182,.14),transparent 70%)}
 #trava .tv-pad button{background:rgba(255,255,255,.1)}
+/* v0.09: aba Calendário */
+.tab{min-width:50px;padding:0 3px;font-size:9.5px;letter-spacing:0}
+.fab{width:54px;height:54px;margin:0 2px}
+.calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.calg .wd{font-size:11px;font-weight:700;color:var(--muted);text-align:center;padding-bottom:4px}
+.calg button{border:0;font:inherit;background:var(--ctl);color:var(--fg);border-radius:12px;min-height:60px;padding:6px 1px 4px;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;transition:transform .2s var(--spring),background .25s var(--ease)}
+.calg button:active{transform:scale(.9)}
+.calg button b{font-size:13px;font-weight:700;line-height:1.2}
+.calg em{font-style:normal;font-size:9.5px;font-weight:800;line-height:1.2;white-space:nowrap;letter-spacing:-.02em}
+.calg em.in,.dk b.in{color:#1F8A3B;color:light-dark(#1F8A3B,#30D158)}
+.calg em.out,.dk b.out{color:var(--danger)}
+.calg button.fut{background:transparent;color:var(--muted)}
+.calg button.hoje{box-shadow:inset 0 0 0 2px var(--accent)}
+.calg button.sel{background:var(--accent);color:var(--on-accent)}
+.calg button.sel em{color:inherit}
+.leg2{margin:0;display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.leg2 i{width:9px;height:9px;border-radius:50%;display:inline-block;margin-left:6px}.leg2 i:first-child{margin-left:0}
+.leg2 i.in{background:#249B45}.leg2 i.out{background:var(--danger)}
+.leg2 span{margin-left:auto}
+main.entra .calg button{animation:tecla-entra .4s var(--ios) both}
+@media (prefers-reduced-motion: reduce){main.entra .calg button{animation:none}}
 /* v0.08: a faixa de versão nova fica flutuando no topo, sempre à vista */
 .verbar{position:fixed;left:16px;right:16px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:90;max-width:520px;margin:0 auto;box-shadow:0 14px 34px rgba(20,10,60,.3);animation:sobe .45s var(--ios) both}
 .verbar button{flex:none}
@@ -927,11 +948,13 @@ main.entra .emp .t i{animation:cresce .7s var(--ease) both;animation-delay:calc(
   <section class="view" id="v-irmao" hidden></section>
   <section class="view" id="v-ajustes" hidden></section>
   <section class="view" id="v-total" hidden></section>
+  <section class="view" id="v-cal" hidden></section>
 </main>
 
 <nav class="tabs" aria-label="Seções">
   <button type="button" class="tab on" data-a="tab" data-k="resumo"><svg class="i" viewBox="0 0 24 24"><path d="M3 12l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Resumo</button>
   <button type="button" class="tab" data-a="tab" data-k="gastos"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h4"/></svg>Gastos</button>
+  <button type="button" class="tab" data-a="tab" data-k="cal"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>Calendário</button>
   <button type="button" class="fab" data-a="novo-gasto" aria-label="Lançar gasto"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
   <button type="button" class="tab" data-a="tab" data-k="irmao"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4.5-6.2"/></svg>Irmão</button>
   <button type="button" class="tab" data-a="tab" data-k="ajustes"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ajustes</button>
@@ -1305,9 +1328,9 @@ function render(){
   $('#perfis').innerHTML = `<div class="segi">` + perfis().map((n, i) => `<button type="button" class="pf ${i === PERFIL && !UI.total ? 'on' : ''}" role="tab" aria-selected="${i === PERFIL && !UI.total}" data-a="perfil" data-k="${i}">${esc(n)}</button>`).join('') + `</div><button type="button" class="tt ${UI.total ? 'on' : ''}" data-a="perfil" data-k="3" aria-label="Total das empresas" title="Total">$</button><button type="button" class="ed" data-a="perfil-nome" aria-label="Mudar o nome desta aba"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>`;
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.k === UI.tab || (UI.tab === 'cartao' && t.dataset.k === 'resumo')));
   $('#v-total').hidden = !UI.total;
-  if (UI.total) { for (const k of ['resumo', 'gastos', 'irmao', 'ajustes']) $('#v-' + k).hidden = true; document.querySelectorAll('.tab').forEach(t => t.classList.remove('on')); $('#mnav').hidden = false; rTotal(); return; }
-  for (const k of ['resumo', 'gastos', 'irmao', 'ajustes']) $('#v-' + k).hidden = k !== UI.tab && !(k === 'resumo' && UI.tab === 'cartao');
-  ({ resumo:rResumo, gastos:rGastos, irmao:rIrmao, ajustes:rAjustes, cartao:rCartao })[UI.tab]();
+  if (UI.total) { for (const k of ['resumo', 'gastos', 'cal', 'irmao', 'ajustes']) $('#v-' + k).hidden = true; document.querySelectorAll('.tab').forEach(t => t.classList.remove('on')); $('#mnav').hidden = false; rTotal(); return; }
+  for (const k of ['resumo', 'gastos', 'cal', 'irmao', 'ajustes']) $('#v-' + k).hidden = k !== UI.tab && !(k === 'resumo' && UI.tab === 'cartao');
+  ({ resumo:rResumo, gastos:rGastos, cal:rCal, irmao:rIrmao, ajustes:rAjustes, cartao:rCartao })[UI.tab]();
 }
 
 function rResumo(){
@@ -1403,6 +1426,30 @@ function rResumo(){
   h += `</div>`;
   $('#v-resumo').innerHTML = h; animarNumeros($('#v-resumo'));
 }
+function rCal(){ // aba Calendário: em cada dia, quanto ganhei (verde) e quanto gastei (vermelho); tocar no dia mostra os lançamentos
+  const [y, m] = UI.mes.split('-').map(Number), ult = new Date(y, m, 0).getDate(), ini = new Date(y, m - 1, 1).getDay(), hoje = todayISO();
+  const G = {}, R = {};
+  for (const g of S.gastos) if (inMes(g) && g.quem !== 'irmao') G[g.data] = (G[g.data] || 0) + g.valor;
+  for (const r of S.receitas) if (inMes(r)) R[r.data] = (R[r.data] || 0) + r.valor;
+  const tg = sum(Object.values(G)), tr = sum(Object.values(R)), sal = tr - tg;
+  if (!UI.calDia || UI.calDia.slice(0, 7) !== UI.mes) UI.calDia = hoje.slice(0, 7) === UI.mes ? hoje : '';
+  const curto = c => c >= 100000 ? (c / 100000).toFixed(1).replace('.', ',').replace(',0', '') + ' mil' : String(Math.round(c / 100));
+  const semCent = c => esc(fmt(Math.round(c / 100) * 100).replace(/,00$/, '')); // nos três números do topo, só os reais, para caber
+  let g = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'].map(d => `<span class="wd">${d}</span>`).join('') + '<span></span>'.repeat(ini);
+  for (let d = 1; d <= ult; d++) { const iso = UI.mes + '-' + p2(d), vg = G[iso] || 0, vr = R[iso] || 0;
+    g += `<button type="button" data-a="cal-dia" data-k="${iso}" class="${iso === hoje ? 'hoje' : ''} ${iso === UI.calDia ? 'sel' : ''} ${iso > hoje && !vg && !vr ? 'fut' : ''}" aria-label="Dia ${d}: ganhei ${esc(fmt(vr))}, gastei ${esc(fmt(vg))}"><b>${d}</b>${vr ? `<em class="in">+${curto(vr)}</em>` : ''}${vg ? `<em class="out">−${curto(vg)}</em>` : ''}</button>`; }
+  let h = `<div class="dash"><div class="dk"><span>Ganhei no mês</span><b class="in">${semCent(tr)}</b></div><div class="dk"><span>Gastei no mês</span><b class="out">${semCent(tg)}</b></div><div class="dk"><span>Sobrou</span><b class="${sal < 0 ? 'out' : ''}">${sal < 0 ? '−' : ''}${semCent(Math.abs(sal))}</b></div></div>
+    <div class="card"><div class="calg">${g}</div><p class="leg2"><i class="in"></i>ganhei<i class="out"></i>gastei<span>valores em reais · toque num dia</span></p></div>`;
+  if (UI.calDia) {
+    const iso = UI.calDia, gs = S.gastos.filter(x => x.data === iso), rs = S.receitas.filter(x => x.data === iso);
+    h += `<div class="card" style="padding:0;gap:0"><div class="hd" style="padding:18px 16px 8px"><h2>${esc(dayLabel(iso))}</h2><span class="pill">${esc(parseISO(iso).toLocaleDateString('pt-BR', { weekday:'long' }))}</span></div>`;
+    for (const r of rs) h += `<button type="button" class="row" data-a="ed-receita" data-k="${r.id}"><span class="cic" style="background:#249B45"><svg viewBox="0 0 24 24"><path d="M12 5v13M6 12l6 6 6-6"/></svg></span><span class="tx"><b>${esc(nomeRec(r))}</b><span>ganhei</span></span><span class="val in">+${esc(fmt(r.valor))}</span></button>`;
+    for (const x of gs) { const c = cartao(x.cartao); h += `<button type="button" class="row" data-a="ed-gasto" data-k="${x.id}">${icoCat(catDe(x))}<span class="tx"><b>${esc(x.desc || x.cat || 'Gasto')}</b><span>${esc(catDe(x))} · ${esc(c.tipo === 'conta' ? 'Pix' : c.nome)}</span></span>${x.quem === 'irmao' ? `<span class="tag">${esc(S.irmao.nome)}</span>` : ''}<span class="val">−${esc(fmt(x.valor))}</span></button>`; }
+    if (!rs.length && !gs.length) h += `<p class="sub" style="padding:6px 16px 4px">Nada lançado neste dia.</p>`;
+    h += `<div class="btns" style="padding:12px 16px 16px"><button type="button" class="btn primary" data-a="novo-gasto-dia" data-k="${iso}">${I.plus}Gasto neste dia</button><button type="button" class="btn" data-a="nova-receita">${I.plus}Receita</button></div></div>`;
+  }
+  $('#v-cal').innerHTML = h;
+}
 function topoHTML(o, sa){ // topo do Resumo no modelo "banco premium": posso gastar, saldo, próximos pagamentos, irmão e atalhos
   const atual = UI.mes === nowKey(), n = esc(S.irmao.nome), comp = o.prevista > 0 ? Math.min(100, Math.max(0, Math.round((o.prevista - o.restante) / o.prevista * 100))) : 0;
   let h = `<div class="hero3 ${o.restante < 0 ? 'neg' : ''}"><p class="eyebrow">Posso gastar${atual ? '' : ' no mês'}</p><p class="big">${fmtBig(o.restante).replace(/,(\d\d)$/, '<i>,$1</i>')}</p>
@@ -1434,7 +1481,7 @@ function topoHTML(o, sa){ // topo do Resumo no modelo "banco premium": posso gas
   const pend = irmaoPendente();
   if (pend.deve > 0) h += `<button type="button" class="srow" data-a="tab" data-k="irmao"><span class="av">${esc((S.irmao.nome || '?').charAt(0).toUpperCase())}</span><span class="tx"><b>${n}: ${esc(fmt(pend.deve))}</b><span>dos seus cartões · cobrar</span></span>${I.chev}</button>`;
   // atalhos
-  h += `<div class="t3"><button type="button" data-a="ir-cartoes"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10.5h18"/></svg>Cartões</button><button type="button" data-a="cal-mes"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>Mês</button><button type="button" data-a="importar"><svg class="i" viewBox="0 0 24 24"><path d="M7 3.5h7l4 4V19a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 19V5a1.5 1.5 0 0 1 1-1.5zM14 3.5v4h4"/></svg>Importar</button></div>`;
+  h += `<div class="t3"><button type="button" data-a="ir-cartoes"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10.5h18"/></svg>Cartões</button><button type="button" data-a="tab" data-k="cal"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>Calendário</button><button type="button" data-a="importar"><svg class="i" viewBox="0 0 24 24"><path d="M7 3.5h7l4 4V19a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 19V5a1.5 1.5 0 0 1 1-1.5zM14 3.5v4h4"/></svg>Importar</button></div>`;
   return h;
 }
 /* ===== empresas: trocar (toque ou deslize) e a tela Total ===== */
@@ -2315,11 +2362,12 @@ document.addEventListener('click', ev => {
   const a = b.dataset.a, k = b.dataset.k;
   if (UI.total && ['novo-gasto', 'voz', 'nova-receita', 'importar', 'saldo'].includes(a)) { UI.total = false; render(); toast('Lançando em ' + perfis()[PERFIL] + '.'); } // no Total não se lança: volta para a empresa aberta
   if (a === 'perfil') { irPerfil(+k); return; }
+  if (a === 'cal-dia') { UI.calDia = k; render(); return; }
   if (a === 'ver-pagas') { UI.verPagas = !UI.verPagas; render(); return; }
   if (a === 'ir-cartoes') { const el = $('#sec-cartoes'); if (el) el.scrollIntoView({ behavior:'smooth', block:'start' }); return; }
   if (a === 'perfil-nome') { const ns = perfis(), n = prompt('Nome desta aba:', ns[PERFIL]); if (n && n.trim()) { ns[PERFIL] = n.trim().slice(0, 18); ls.set('financeiro-jose-perfis', JSON.stringify(ns)); render(); } return; }
   if (a === 'tab') { // troca de tela com deslize: para a frente ou para trás, conforme a ordem das abas
-    const ord = ['resumo', 'gastos', 'irmao', 'ajustes'], de = ord.indexOf(UI.tab === 'cartao' ? 'resumo' : UI.tab), para = ord.indexOf(k), m = document.querySelector('main');
+    const ord = ['resumo', 'gastos', 'cal', 'irmao', 'ajustes'], de = ord.indexOf(UI.tab === 'cartao' ? 'resumo' : UI.tab), para = ord.indexOf(k), m = document.querySelector('main');
     const vai = () => { UI.total = false; UI.tab = k; if (k === 'ajustes') UI.ajSec = null; window.scrollTo({ top:0 }); render(); entra(); };
     if (para !== de && document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.documentElement.dataset.dir = para > de ? 'frente' : 'tras'; m.classList.add('vt');
