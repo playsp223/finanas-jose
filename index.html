@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="fj-build" content="7"><meta name="fj-versao" content="0.07">
+<meta name="fj-build" content="8"><meta name="fj-versao" content="0.08">
 <!-- Versão: a cada versão nova, suba os dois números acima. O app baixa do GitHub a mais nova e o sw.js passa a abrir por ela. -->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#120C24">
@@ -850,6 +850,9 @@ main.entra .emp .t i{animation:cresce .7s var(--ease) both;animation-delay:calc(
 #trava{background:radial-gradient(80% 50% at 0% 0%,rgba(139,92,246,.26),transparent 65%),radial-gradient(70% 45% at 100% 100%,rgba(244,114,182,.14),transparent 65%),linear-gradient(160deg,#0C1320,#090C13)}
 #trava::before{background:radial-gradient(40% 35% at 25% 25%,rgba(167,139,250,.16),transparent 70%),radial-gradient(45% 40% at 80% 78%,rgba(244,114,182,.14),transparent 70%)}
 #trava .tv-pad button{background:rgba(255,255,255,.1)}
+/* v0.08: a faixa de versão nova fica flutuando no topo, sempre à vista */
+.verbar{position:fixed;left:16px;right:16px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:90;max-width:520px;margin:0 auto;box-shadow:0 14px 34px rgba(20,10,60,.3);animation:sobe .45s var(--ios) both}
+.verbar button{flex:none}
 /* ===== v0.07: versão clara do visual premium, no roxo; cartões redesenhados ===== */
 :root[data-theme="light"]{--bg:#F6F4FB;--fg:#1A1530;--muted:#6F6A85;--card:#FFFFFF;--sep:rgba(26,21,48,.08);--ctl:#EFEBFA;--ctl-fg:#1A1530;--accent:#6D3BEB;--on-accent:#FFFFFF;--lime:#C4B5FD;--input:#FFFFFF;--sheet:#F6F4FB;--focus:#6D3BEB;
   --seg-on:#FFFFFF;--seg-on-fg:#1A1530;--tab-bg:#FFFFFF;--tab-fg:#6F6A85;--tab-on:rgba(109,59,235,.12);--tab-on-fg:#6D3BEB;--track:rgba(109,59,235,.08);--ouro:#6D3BEB;--glass-line:rgba(26,21,48,.07);--glass-hi:rgba(255,255,255,.9);--glass-sh:rgba(60,30,140,.08);
@@ -909,6 +912,7 @@ main.entra .emp .t i{animation:cresce .7s var(--ease) both;animation-delay:calc(
   <button type="button" class="mic" data-a="voz" aria-label="Falar um lançamento" title="Falar"></button>
   <span class="dot" id="sync" title="Sincronização"></span>
 </header>
+<div id="verbar" class="verbar" hidden></div>
 <div class="perfis" id="perfis" role="tablist" aria-label="Empresas"></div>
 <div class="mnav" id="mnav">
   <button type="button" data-a="mes" data-k="-1" aria-label="Mês anterior"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
@@ -917,7 +921,6 @@ main.entra .emp .t i{animation:cresce .7s var(--ease) both;animation-delay:calc(
 </div>
 
 <main>
-  <div id="verbar" class="verbar" hidden></div>
   <div id="banner" class="banner" hidden></div>
   <section class="view" id="v-resumo"></section>
   <section class="view" id="v-gastos" hidden></section>
@@ -1642,13 +1645,17 @@ function rAjustes(){
 /* atualização pelo GitHub: baixa o index.html mais novo do repositório, guarda no aparelho e passa a abrir por ele */
 const ATU = { st:'', nova:'', novaB:0, pronta:false }, ATU_URL = 'https://raw.githubusercontent.com/playsp223/finanas-jose/main/index.html';
 function atuCheck(forcar){
-  if (ATU.st === 'vendo' || (ATU.st && !forcar)) return; ATU.st = 'vendo';
+  if (ATU.st === 'vendo' || (ATU.st && !forcar)) return; ATU.st = 'vendo'; ATU.t = Date.now();
   fetch(ATU_URL + '?t=' + Date.now(), { cache:'no-store' }).then(r => r.ok ? r.text() : Promise.reject()).then(html => {
     const b = +((html.match(/<meta name="fj-build" content="(\d+)"/) || [])[1] || 0), v = (html.match(/<meta name="fj-versao" content="([^"]+)"/) || [])[1] || '';
     ATU.st = 'ok'; ATU.nova = v; ATU.novaB = b;
     if (b > FBUILD && html.length > 50000 && /<\/html>\s*$/.test(html)) {
       if (window.caches && navigator.serviceWorker) caches.open('fj-app').then(c => c.put('fj-latest.html', new Response(html, { headers:{ 'Content-Type':'text/html; charset=utf-8' } }))).then(() => {
-        ATU.pronta = true; const vb = $('#verbar'); vb.hidden = false; vb.innerHTML = `<span>Versão <b>${esc(v)}</b> pronta</span><button type="button" data-a="atu-go">Atualizar</button>`; if (UI.tab === 'ajustes') render();
+        ATU.pronta = true;
+        // se o app ainda está na tela de trava e ninguém começou a digitar, já troca sozinho; senão, mostra a faixa
+        let jaTentou = false; try { jaTentou = sessionStorage.getItem('fj-auto') === String(b); sessionStorage.setItem('fj-auto', String(b)); } catch(e){ jaTentou = true; } // uma tentativa por versão, para nunca ficar recarregando em círculo
+        if (!jaTentou && navigator.serviceWorker.controller && !$('#trava').hidden && !document.querySelector('#trava .tv-dots i.on') && !document.querySelector('#trava .tv-bio.lendo')) { location.reload(); return; }
+        const vb = $('#verbar'); vb.hidden = false; vb.innerHTML = `<span>Versão <b>${esc(v)}</b> pronta</span><button type="button" data-a="atu-go">Atualizar</button>`; if (UI.tab === 'ajustes') render();
       }).catch(() => {});
     }
     if (UI.tab === 'ajustes') render();
@@ -1666,7 +1673,10 @@ function atuGo(){
   atuCheck(true); toast('Procurando versão nova…'); if (UI.tab === 'ajustes') render();
 }
 if (navigator.serviceWorker && window.isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {});
-setTimeout(atuCheck, 2500);
+setTimeout(atuCheck, 1200);
+// o app costuma ficar aberto em segundo plano: procura versão nova também ao voltar para ele e de tempos em tempos
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !ATU.pronta && Date.now() - (ATU.t || 0) > 60000) atuCheck(true); });
+setInterval(() => { if (!document.hidden && !ATU.pronta) atuCheck(true); }, 600000);
 
 /* Ajustes em blocos: a tela mostra o painel; tocar num bloco abre só aquele cartão de edição */
 const AJ_ICO = { renda:'i-renda', guardartodomes:'i-porco', gastosfixos:'i-boleto', cartoeseconta:'i-cartoes', quemusaseucartao:'i-irmao', categorias:'i-tag', aparencia:'i-tema', atualizarestapagina:'i-atualizar', perfil:'' };
