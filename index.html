@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="fj-build" content="10"><meta name="fj-versao" content="0.10">
+<meta name="fj-build" content="11"><meta name="fj-versao" content="0.11">
 <!-- Versão: a cada versão nova, suba os dois números acima. O app baixa do GitHub a mais nova e o sw.js passa a abrir por ela. -->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#120C24">
@@ -850,6 +850,15 @@ main.entra .emp .t i{animation:cresce .7s var(--ease) both;animation-delay:calc(
 #trava{background:radial-gradient(80% 50% at 0% 0%,rgba(139,92,246,.26),transparent 65%),radial-gradient(70% 45% at 100% 100%,rgba(244,114,182,.14),transparent 65%),linear-gradient(160deg,#0C1320,#090C13)}
 #trava::before{background:radial-gradient(40% 35% at 25% 25%,rgba(167,139,250,.16),transparent 70%),radial-gradient(45% 40% at 80% 78%,rgba(244,114,182,.14),transparent 70%)}
 #trava .tv-pad button{background:rgba(255,255,255,.1)}
+/* v0.11: troca de tela simples e firme: só a tela nova desliza e aparece; nada de "retrato" da página */
+.top,.tabs,main{view-transition-name:none}
+main.desl .view:not([hidden]){animation:tela-in .38s var(--ios) both}
+main.desl[data-dir="tras"] .view:not([hidden]){animation-name:tela-in-t}
+@keyframes tela-in{from{transform:translateX(38px);opacity:0}}
+@keyframes tela-in-t{from{transform:translateX(-38px);opacity:0}}
+main.desl.entra .view:not([hidden]) > *{animation:none}
+main{overflow-x:clip}
+@media (prefers-reduced-motion: reduce){main.desl .view:not([hidden]){animation:none}}
 /* v0.10: barra de baixo com cinco abas do mesmo tamanho; o botão + sai da barra e flutua acima dela, à direita */
 .tabs{width:calc(100% - 24px);max-width:460px;gap:0;padding:6px}
 .tabs .tab{flex:1 1 0;min-width:0;height:54px;padding:0 2px;font-size:10px;letter-spacing:0;overflow:hidden;white-space:nowrap}
@@ -1507,12 +1516,10 @@ function irPerfil(i){ // 0, 1, 2 = empresas; 3 = Total
     }
     window.scrollTo({ top:0 }); render(); entra();
   };
-  const m = document.querySelector('main');
-  if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.documentElement.dataset.dir = i > atual ? 'frente' : 'tras'; m.classList.add('vt');
-    const t = document.startViewTransition(vai); t.ready.catch(() => {}); t.finished.catch(() => {}).finally(() => m.classList.remove('vt'));
-  } else vai();
+  vai(); desliza(i > atual ? 'frente' : 'tras');
 }
+// troca de tela: a tela nova entra deslizando do lado certo. (Antes usava um "retrato" da tela inteira, que falhava em telas compridas.)
+function desliza(dir){ const m = document.querySelector('main'); m.dataset.dir = dir; m.classList.remove('desl'); void m.offsetWidth; m.classList.add('desl'); clearTimeout(desliza.t); desliza.t = setTimeout(() => m.classList.remove('desl'), 520); }
 function dadosPerfil(i){ if (i === PERFIL) return S; try { return normalize(JSON.parse(ls.get('simplificando-financas' + (i ? '-p' + i : '')) || 'null')); } catch(e){ return fresh(); } }
 function rTotal(){ // soma das três empresas no mês escolhido
   const ns = perfis(), L = ns.map((nome, i) => { const d = dadosPerfil(i), fat = sum(d.receitas.filter(inMes), r => r.valor), desp = sum(d.gastos.filter(inMes).filter(g => g.quem !== 'irmao'), g => g.valor); return { i, nome, fat, desp, res:fat - desp }; });
@@ -2375,10 +2382,7 @@ document.addEventListener('click', ev => {
   if (a === 'tab') { // troca de tela com deslize: para a frente ou para trás, conforme a ordem das abas
     const ord = ['resumo', 'gastos', 'cal', 'irmao', 'ajustes'], de = ord.indexOf(UI.tab === 'cartao' ? 'resumo' : UI.tab), para = ord.indexOf(k), m = document.querySelector('main');
     const vai = () => { UI.total = false; UI.tab = k; if (k === 'ajustes') UI.ajSec = null; window.scrollTo({ top:0 }); render(); entra(); };
-    if (para !== de && document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.documentElement.dataset.dir = para > de ? 'frente' : 'tras'; m.classList.add('vt');
-      const t = document.startViewTransition(vai); t.ready.catch(() => {}); t.finished.catch(() => {}).finally(() => m.classList.remove('vt')); // se a animação não puder rodar, a troca acontece do mesmo jeito
-    } else vai();
+    vai(); if (para !== de) desliza(para > de ? 'frente' : 'tras');
   }
   if (a === 'aj-abrir') { UI.ajSec = k; window.scrollTo({ top:0 }); render(); return; }
   if (a === 'aj-voltar') { UI.ajSec = null; window.scrollTo({ top:0 }); render(); return; }
