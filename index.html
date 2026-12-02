@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="fj-build" content="6"><meta name="fj-versao" content="0.06">
+<meta name="fj-build" content="7"><meta name="fj-versao" content="0.07">
 <!-- Versão: a cada versão nova, suba os dois números acima. O app baixa do GitHub a mais nova e o sw.js passa a abrir por ela. -->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#120C24">
@@ -782,12 +782,12 @@ body.abriu .top,body.abriu .perfis,body.abriu .mnav,body.abriu main{animation:ap
 .emp .t i.f{background:#34C759}.emp .t i.d{background:#FF6B60}
 main.entra .emp .t i{animation:cresce .7s var(--ease) both;animation-delay:calc(.2s + var(--d,0ms))}
 /* ===== v0.06: "banco premium escuro" (azul-noite, menta e dourado, cartões de vidro com brilho, números grandes) ===== */
-:root{--bg:#090C13;--fg:#F3F5F9;--muted:#8D96AB;--card:#121724;--sep:rgba(255,255,255,.08);--ctl:#1A2030;--ctl-fg:#F3F5F9;--accent:#6EE7B7;--on-accent:#06140E;--lime:#6EE7B7;--input:#0E1220;--sheet:#121724;--focus:#6EE7B7;
-  --seg-on:#2A3246;--seg-on-fg:#FFFFFF;--tab-bg:#121724;--tab-fg:#8D96AB;--tab-on:rgba(110,231,183,.16);--tab-on-fg:#6EE7B7;--track:rgba(255,255,255,.07);--ouro:#E9C46A;--glass-line:rgba(255,255,255,.09);--glass-hi:rgba(255,255,255,.06);--glass-sh:rgba(0,0,0,.45);--danger:#FF6B6B;--toast-bg:#F3F5F9;--toast-fg:#090C13}
-:root[data-theme="light"]{--ouro:#8A6100}
-@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--ouro:#8A6100}}
+:root{--bg:#090C13;--fg:#F3F5F9;--muted:#8D96AB;--card:#121724;--sep:rgba(255,255,255,.08);--ctl:#1A2030;--ctl-fg:#F3F5F9;--accent:#A78BFA;--on-accent:#140B2E;--lime:#A78BFA;--input:#0E1220;--sheet:#121724;--focus:#A78BFA;
+  --seg-on:#2A3246;--seg-on-fg:#FFFFFF;--tab-bg:#121724;--tab-fg:#8D96AB;--tab-on:rgba(167,139,250,.16);--tab-on-fg:#A78BFA;--track:rgba(255,255,255,.07);--ouro:#C4B5FD;--glass-line:rgba(255,255,255,.09);--glass-hi:rgba(255,255,255,.06);--glass-sh:rgba(0,0,0,.45);--danger:#FF6B6B;--toast-bg:#F3F5F9;--toast-fg:#090C13}
+:root[data-theme="light"]{--ouro:#6D3BEB}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--ouro:#6D3BEB}}
 :root[data-theme="dark"] .aurora i{display:none}
-:root[data-theme="dark"] .aurora{background:radial-gradient(75% 45% at 0% 0%,rgba(52,211,153,.2),transparent 65%),radial-gradient(60% 40% at 100% 0%,rgba(96,165,250,.1),transparent 65%)}
+:root[data-theme="dark"] .aurora{background:radial-gradient(75% 45% at 0% 0%,rgba(139,92,246,.2),transparent 65%),radial-gradient(60% 40% at 100% 0%,rgba(244,114,182,.1),transparent 65%)}
 :root[data-theme="dark"] :is(.card,.kpi,.view > .list,.ajp .tl:not(.perfil),.kp3 div,.ent,.perfil,.dk,.hint){border-color:var(--glass-line)}
 .top h1{font-size:20px}
 .top .mic{background:var(--ctl);color:var(--accent)}
@@ -795,7 +795,7 @@ main.entra .emp .t i{animation:cresce .7s var(--ease) both;animation-delay:calc(
 .mnav .mlab,.mnav .mlab.hoje{order:-1;flex:1;max-width:none;justify-content:flex-start;text-align:left;font-size:30px;font-weight:700;letter-spacing:-.035em;padding:0;height:auto;min-height:40px;border-radius:8px}
 .mnav button:not(.mlab){background:var(--ctl)}
 /* posso gastar / total: cartão escuro de vidro com brilho menta e dourado */
-.hero3,.hero3.tot{margin:0;border-radius:28px;padding:22px 20px 20px;gap:12px;color:#FFFFFF;border:1px solid rgba(255,255,255,.1);background:radial-gradient(110% 90% at 0% 0%,rgba(110,231,183,.22),transparent 55%),radial-gradient(70% 80% at 100% 0%,rgba(233,196,106,.16),transparent 60%),linear-gradient(160deg,#151C2C,#0D111D);box-shadow:0 20px 44px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08);--fg:#FFFFFF;--muted:rgba(255,255,255,.62);--ctl:rgba(255,255,255,.1);--ctl-fg:#FFFFFF;--sep:rgba(255,255,255,.14);--accent:#6EE7B7;--on-accent:#06140E}
+.hero3,.hero3.tot{margin:0;border-radius:28px;padding:22px 20px 20px;gap:12px;color:#FFFFFF;border:1px solid rgba(255,255,255,.1);background:radial-gradient(110% 90% at 0% 0%,rgba(167,139,250,.22),transparent 55%),radial-gradient(70% 80% at 100% 0%,rgba(244,114,182,.16),transparent 60%),linear-gradient(160deg,#151C2C,#0D111D);box-shadow:0 20px 44px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08);--fg:#FFFFFF;--muted:rgba(255,255,255,.62);--ctl:rgba(255,255,255,.1);--ctl-fg:#FFFFFF;--sep:rgba(255,255,255,.14);--accent:#A78BFA;--on-accent:#140B2E}
 .hero3.neg{background:radial-gradient(110% 90% at 0% 0%,rgba(255,107,107,.3),transparent 55%),linear-gradient(160deg,#241418,#120D11);box-shadow:0 20px 44px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08)}
 .hero3 .eyebrow,.hero3 .hd .eyebrow{color:rgba(255,255,255,.6);letter-spacing:.08em}
 .hero3 .big{font-family:'Inter',var(--font);font-size:clamp(40px,13.5vw,54px);font-weight:800;letter-spacing:-.05em;line-height:1;background:linear-gradient(180deg,#FFFFFF,#C7CCE6);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
@@ -803,14 +803,14 @@ main.entra .emp .t i{animation:cresce .7s var(--ease) both;animation-delay:calc(
 .hero3 .big small{font-size:1em;margin-right:.14em}
 .hero3 .big i{font-style:normal;font-size:.5em;letter-spacing:-.02em;opacity:.75}
 .hero3 .prog{height:8px;background:rgba(255,255,255,.1)}
-.hero3 .prog i{background:linear-gradient(90deg,#6EE7B7,#7DB8FF)}
+.hero3 .prog i{background:linear-gradient(90deg,#A78BFA,#F472B6)}
 .hero3.neg .prog i{background:linear-gradient(90deg,#FF9A9A,#FF6B6B)}
 .hero3 .pill{background:rgba(255,255,255,.1);color:#FFFFFF}
 .hero3 .orc .ln{color:rgba(255,255,255,.72)}.hero3 .orc .ln b,.hero3 .orc .ln.tot{color:#FFFFFF}
 .hero3::after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.07),transparent)}
 .hl{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .hl .mut{color:rgba(255,255,255,.6);font-size:14px}
-.pill.mint,.hero3 .pill.mint{background:rgba(110,231,183,.14);color:#6EE7B7;font-size:14px;font-weight:600;padding:7px 12px}
+.pill.mint,.hero3 .pill.mint{background:rgba(167,139,250,.14);color:#A78BFA;font-size:14px;font-weight:600;padding:7px 12px}
 .lk{border:0;background:none;font:inherit;color:var(--accent);font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:6px;padding:4px 0;align-self:flex-start}
 .lk .i{width:16px;height:16px}
 .lk.c{align-self:center;justify-content:center;padding:12px 0 4px}
@@ -823,7 +823,7 @@ main.entra .emp .t i{animation:cresce .7s var(--ease) both;animation-delay:calc(
 .srow.s .tx b{font-weight:500;color:var(--muted)}
 .srow .tx span{font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .srow > .i{color:var(--muted);width:18px;height:18px}
-.srow .av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#7DB8FF,#6E7BFF);color:#0B1020;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+.srow .av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#F472B6,#6E7BFF);color:#0B1020;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
 .ouro{color:var(--ouro);font-weight:800;font-size:19px;font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap}
 .ouro.neg{color:var(--danger)}
 /* próximos pagamentos */
@@ -847,9 +847,43 @@ main.entra .emp .t i{animation:cresce .7s var(--ease) both;animation-delay:calc(
 .t3 button:active{transform:scale(.95)}
 .t3 .i{width:24px;height:24px;color:var(--accent)}
 /* trava no mesmo clima */
-#trava{background:radial-gradient(80% 50% at 0% 0%,rgba(52,211,153,.26),transparent 65%),radial-gradient(70% 45% at 100% 100%,rgba(233,196,106,.14),transparent 65%),linear-gradient(160deg,#0C1320,#090C13)}
-#trava::before{background:radial-gradient(40% 35% at 25% 25%,rgba(110,231,183,.16),transparent 70%),radial-gradient(45% 40% at 80% 78%,rgba(125,184,255,.14),transparent 70%)}
+#trava{background:radial-gradient(80% 50% at 0% 0%,rgba(139,92,246,.26),transparent 65%),radial-gradient(70% 45% at 100% 100%,rgba(244,114,182,.14),transparent 65%),linear-gradient(160deg,#0C1320,#090C13)}
+#trava::before{background:radial-gradient(40% 35% at 25% 25%,rgba(167,139,250,.16),transparent 70%),radial-gradient(45% 40% at 80% 78%,rgba(244,114,182,.14),transparent 70%)}
 #trava .tv-pad button{background:rgba(255,255,255,.1)}
+/* ===== v0.07: versão clara do visual premium, no roxo; cartões redesenhados ===== */
+:root[data-theme="light"]{--bg:#F6F4FB;--fg:#1A1530;--muted:#6F6A85;--card:#FFFFFF;--sep:rgba(26,21,48,.08);--ctl:#EFEBFA;--ctl-fg:#1A1530;--accent:#6D3BEB;--on-accent:#FFFFFF;--lime:#C4B5FD;--input:#FFFFFF;--sheet:#F6F4FB;--focus:#6D3BEB;
+  --seg-on:#FFFFFF;--seg-on-fg:#1A1530;--tab-bg:#FFFFFF;--tab-fg:#6F6A85;--tab-on:rgba(109,59,235,.12);--tab-on-fg:#6D3BEB;--track:rgba(109,59,235,.08);--ouro:#6D3BEB;--glass-line:rgba(26,21,48,.07);--glass-hi:rgba(255,255,255,.9);--glass-sh:rgba(60,30,140,.08);
+  --danger:#D92D4A;--toast-bg:#1A1530;--toast-fg:#FFFFFF;--au-op:.42;--au1:#C4B5FD;--au2:#F9A8D4;--au3:#A5C8FF;--tab-shadow:0 10px 30px rgba(60,30,140,.14)}
+:root[data-theme="light"] :is(.card,.kpi,.view > .list,.ajp .tl:not(.perfil),.kp3 div,.ent,.perfil,.dk,.hint){border-color:var(--glass-line)}
+:root[data-theme="light"] .top .mic{background:var(--ctl);color:var(--accent)}
+:root[data-theme="light"] .hero3{color:#1A1530;border:1px solid rgba(109,59,235,.14);background:radial-gradient(110% 90% at 0% 0%,rgba(124,58,237,.2),transparent 55%),radial-gradient(70% 80% at 100% 0%,rgba(236,72,153,.15),transparent 60%),#FFFFFF;box-shadow:0 20px 44px rgba(80,40,180,.14),inset 0 1px 0 #FFFFFF;--fg:#1A1530;--muted:#6F6A85;--ctl:rgba(109,59,235,.08);--ctl-fg:#1A1530;--sep:rgba(26,21,48,.1);--accent:#6D3BEB;--on-accent:#FFFFFF}
+:root[data-theme="light"] .hero3.neg{background:radial-gradient(110% 90% at 0% 0%,rgba(217,45,74,.18),transparent 55%),#FFFFFF}
+:root[data-theme="light"] .hero3 .eyebrow,:root[data-theme="light"] .hero3 .hd .eyebrow{color:#6F6A85}
+:root[data-theme="light"] .hero3 .big{background-image:linear-gradient(180deg,#1A1530,#5B2BD6)}
+:root[data-theme="light"] .hero3.neg .big{background-image:linear-gradient(180deg,#1A1530,#D92D4A)}
+:root[data-theme="light"] .hero3 .prog{background:rgba(109,59,235,.1)}
+:root[data-theme="light"] .hero3 .prog i{background:linear-gradient(90deg,#7C3AED,#EC4899)}
+:root[data-theme="light"] .hl .mut{color:#6F6A85}
+:root[data-theme="light"] .hero3 .pill,:root[data-theme="light"] .hero3 .pill.mint{background:rgba(109,59,235,.1);color:#5B2BD6}
+:root[data-theme="light"] .hero3 .orc .ln{color:#6F6A85}
+:root[data-theme="light"] .hero3 .orc .ln b,:root[data-theme="light"] .hero3 .orc .ln.tot{color:#1A1530}
+:root[data-theme="light"] .hero3::after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent)}
+:root[data-theme="light"] .tk div{background:rgba(109,59,235,.07);border-color:rgba(109,59,235,.14)}
+:root[data-theme="light"] .tk span{color:#6F6A85}
+:root[data-theme="light"] .srow .av{background:linear-gradient(135deg,#C4B5FD,#8B5CF6);color:#FFFFFF}
+/* cartões: cor do banco, nome grande e limpo; na miniatura fica só o nome no centro */
+.cc.v-amex{background:linear-gradient(135deg,#6FB1F2 0%,#2F7FD6 45%,#0B4A9E 100%) !important}
+.cc.v-itau{background:linear-gradient(135deg,#FFAA4D 0%,#F47B00 50%,#C45800 100%) !important}
+.cc.v-porto{background:linear-gradient(135deg,#4C8DFF 0%,#1553D6 50%,#0A2F8F 100%) !important}
+.cc.v-amex::after,.cc.v-itau::after,.cc.v-porto::after{content:"";position:absolute;right:-18%;bottom:-70%;width:72%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.13);pointer-events:none}
+.cc.v-amex .marca,.cc.v-itau .marca,.cc.v-porto .marca{left:8%;top:13%;right:auto;width:auto;aspect-ratio:auto;background:none;color:#FFFFFF;padding:0;border-radius:0;font-size:clamp(9px,9cqw,30px);letter-spacing:-.03em;line-height:1}
+.cc.v-amex .marca{letter-spacing:.05em;font-style:italic}
+.cc.v-amex .chip,.cc.v-itau .chip,.cc.v-porto .chip{left:auto;right:8%;top:14%;width:13%}
+.cc.v-amex .nm,.cc.v-itau .nm,.cc.v-porto .nm{left:8%;bottom:13%;font-weight:600;opacity:.92}
+.rc .mini.cc.v-amex .chip,.rc .mini.cc.v-itau .chip,.rc .mini.cc.v-porto .chip,.ctl .cc.v-amex .chip,.ctl .cc.v-itau .chip,.ctl .cc.v-porto .chip,.vis .cc.v-amex .chip,.vis .cc.v-itau .chip,.vis .cc.v-porto .chip{display:none}
+.rc .mini.cc .marca,.ctl .cc .marca,.vis .cc .marca{left:0;top:0;width:100%;height:100%;font-size:25cqw}
+.rc .mini.cc.v-amex,.rc .mini.cc.v-itau,.rc .mini.cc.v-porto{width:66px;border-radius:9px;box-shadow:0 6px 14px rgba(20,10,60,.18),inset 0 1px 0 rgba(255,255,255,.45)}
+.ctl .cc.v-amex::after,.ctl .cc.v-itau::after,.ctl .cc.v-porto::after,.vis .cc::after{display:none}
 @media (prefers-reduced-motion: reduce){#trava::before,#trava.sai,#splash .sp-nome,body.abriu .top,body.abriu .perfis,body.abriu .mnav,body.abriu main,#trava .tv-lock,#trava .tv-pad button,main.entra .emp .t i{animation:none}}
 </style>
 </head>
@@ -1000,7 +1034,8 @@ function normalize(o){
 }
 const ls = { get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, set(k, v){ try { localStorage.setItem(k, v); } catch(e){} } };
 try { S = normalize(JSON.parse(ls.get(LS) || 'null')); } catch(e){ S = fresh(); }
-const theme = ls.get(LST); if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme; else if (theme === null) document.documentElement.dataset.theme = 'dark'; // sem escolha salva: abre no escuro (o visual principal)
+const theme = ls.get(LST); if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme; else if (theme === null) document.documentElement.dataset.theme = 'light'; // sem escolha salva: abre no claro (o visual principal)
+else document.documentElement.dataset.theme = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; // "Automático": segue o aparelho
 
 const UI = { verRec:false, verOrc:false, ajSec:null, verMov:false, tab:'resumo', mes:nowKey(), fCart:'', fQuem:'', cartao:'', xQuem:'' };
 const cartao = id => S.cartoes.find(c => c.id === id) || { id, nome:'(cartão apagado)', cor:7, tipo:'credito' };
@@ -1014,7 +1049,7 @@ const PIX_SVG = '<img src="pix.png" alt="Pix">';
 const CAIXA_X = '<span class="x"><svg viewBox="0 0 100 90"><polygon points="0,0 28,0 100,90 72,90" fill="#1F3B61"/><polygon points="72,0 100,0 58,52 44,34" fill="#F38B00"/><polygon points="0,90 28,90 46,66 32,50" fill="#F38B00"/></svg></span>';
 const NFC = '<span class="nfc"><svg viewBox="0 0 24 24"><path d="M6 8a8 8 0 0 1 0 8M9.5 9.5a4.5 4.5 0 0 1 0 5M13 7a11 11 0 0 1 0 10"/></svg></span>';
 const VISUAIS = { liso:'Cor lisa', amex:'Amex', itau:'Itaú', porto:'Porto', caixa:'Caixa Platinum', nu:'Nu business', nuroxo:'Nu roxo' };
-const MARCAS = { amex:'<b>AMERICAN<br>EXPRESS</b>', itau:'<b>Itaú</b>', porto:'<b>Porto</b>' }; // marca desenhada em texto, no canto do cartão
+const MARCAS = { amex:'<b>AMEX</b>', itau:'<b>itaú</b>', porto:'<b>Porto</b>' }; // marca desenhada em texto, no canto do cartão
 const corVis = c => c.visual === 'amex' ? '#016FD0' : c.visual === 'itau' ? '#EC7000' : c.visual === 'porto' ? '#0046C0' : c.visual === 'caixa' ? '#1F3B61' : (c.visual === 'nu' || c.visual === 'nuroxo') ? '#820AD1' : `var(--h${(c.cor ?? 7) % 8})`;
 const ccHTML = (c, extra, cls) => {
   const v = VISUAIS[c.visual] && c.visual !== 'liso' ? c.visual : '', nome = esc(c.nome.replace(/\s*\(.*?\)\s*/g, ' ').trim());
@@ -2336,7 +2371,7 @@ document.addEventListener('click', ev => {
   if (a === 'visual-cartao') { cartao(k).visual = b.dataset.v; save(); render(); }
   if (a === 'add-cat') { const n = prompt('Nome da categoria:'); if (n && n.trim()) { if (!S.cats.includes(n.trim())) S.cats.push(n.trim()); save(); render(); } }
   if (a === 'del-cat') { if (!confirm('Apagar a categoria "' + k + '"?')) return; S.cats = S.cats.filter(c => c !== k); save(); render(); }
-  if (a === 'tema') { if (k === 'auto') { delete document.documentElement.dataset.theme; ls.set(LST, ''); } else { document.documentElement.dataset.theme = k; ls.set(LST, k); } render(); }
+  if (a === 'tema') { if (k === 'auto') { document.documentElement.dataset.theme = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; ls.set(LST, ''); } else { document.documentElement.dataset.theme = k; ls.set(LST, k); } render(); }
   if (a === 'exportar') { const blob = new Blob([JSON.stringify(S, null, 1)], { type:'application/json' }); const u = URL.createObjectURL(blob); const l = document.createElement('a'); l.href = u; l.download = 'financas-' + todayISO() + '.json'; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 2000); }
   if (a === 'atu-go') atuGo();
   if (a === 'trocar-pin') Trava.trocar();
