@@ -2,6 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta name="fj-build" content="1"><meta name="fj-versao" content="0.01">
+<!-- Versão: a cada versão nova, suba os dois números acima. O app baixa do GitHub a mais nova e o sw.js passa a abrir por ela. -->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#120C24">
 <meta name="robots" content="noindex, nofollow">
@@ -580,6 +582,10 @@ main.entra .view:not([hidden]) > :nth-child(4){animation-delay:.18s}
 main.entra .view:not([hidden]) > :nth-child(n+5){animation-delay:.24s}
 @keyframes sobe{from{opacity:0;transform:translateY(22px) scale(.97)}}
 #trava,.gate{background:radial-gradient(70vmax 70vmax at 10% 0%,color-mix(in srgb,var(--au1) 26%,transparent),transparent 70%),radial-gradient(70vmax 70vmax at 100% 100%,color-mix(in srgb,var(--au3) 28%,transparent),transparent 70%),var(--bg)}
+/* versão no topo e aviso de versão nova */
+.top h1 .ver{font-size:10.5px;font-weight:800;letter-spacing:.02em;color:var(--muted);background:var(--ctl);padding:2px 7px;border-radius:999px;margin-left:4px;align-self:center}
+.verbar{display:flex;align-items:center;gap:10px;justify-content:space-between;background:var(--accent);color:var(--on-accent);border-radius:16px;padding:8px 8px 8px 14px;font-size:13.5px;font-weight:600}
+.verbar button{border:0;background:var(--on-accent);color:var(--accent);font:inherit;font-weight:800;font-size:13px;height:32px;padding:0 14px;border-radius:999px}
 /* abas de empresa (CNPJ 1, 2, 3) */
 .perfis{display:flex;gap:6px;align-items:center;max-width:720px;margin:0 auto;padding:2px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px))}
 .perfis .pf{flex:1;min-width:0;height:38px;padding:0 10px;border-radius:999px;border:1px solid var(--glass-line);background:color-mix(in srgb,var(--card) 55%,transparent);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);color:var(--muted);font:inherit;font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background .3s var(--ease),color .3s var(--ease),transform .2s var(--spring)}
@@ -662,7 +668,7 @@ main.entra .week i{animation:sobebarra .6s var(--ease) both;transform-origin:bot
 <div id="gate" class="gate" hidden></div>
 
 <header class="top">
-  <h1>Financeiro <small>José</small></h1>
+  <h1>Financeiro <small>José</small><span class="ver" id="ver"></span></h1>
   <button type="button" class="mic" data-a="voz" aria-label="Falar um lançamento" title="Falar"></button>
   <span class="dot" id="sync" title="Sincronização"></span>
 </header>
@@ -674,6 +680,7 @@ main.entra .week i{animation:sobebarra .6s var(--ease) both;transform-origin:bot
 </div>
 
 <main>
+  <div id="verbar" class="verbar" hidden></div>
   <div id="banner" class="banner" hidden></div>
   <section class="view" id="v-resumo"></section>
   <section class="view" id="v-gastos" hidden></section>
@@ -752,7 +759,8 @@ function tirarSplash(){ const sp = $('#splash'); if (!sp || sp.dataset.saindo) r
 setTimeout(tirarSplash, 9000); document.querySelector('.top .mic').innerHTML = I.mic;
 
 /* ========== estado ========== */
-const FINV = '18 nov · 62'; // Versão do Finanças: 18 nov · 62
+const FINV = (document.querySelector('meta[name="fj-versao"]') || {}).content || '0.00', FBUILD = +(document.querySelector('meta[name="fj-build"]') || {}).content || 0; // versão: vem das duas metas do topo do arquivo
+$('#ver').textContent = 'v' + FINV;
 const DONO = { nome:'José', iniciais:'JO' }; // perfil único desta página
 // abas de cima (CNPJ 1, 2, 3): cada uma guarda seus próprios dados, separados
 const PERFIL = (() => { try { return Math.min(2, Math.max(0, parseInt(localStorage.getItem('financeiro-jose-perfil') || '0', 10) || 0)); } catch(e){ return 0; } })();
@@ -1309,30 +1317,34 @@ function rAjustes(){
 }
 
 /* ========== atualizar a página (atualizar.php desta pasta baixa só /financas do GitHub) ========== */
-const ATU = { st:'', nova:'', msg:'' };
-function atuCheck(){
-  if (ATU.st || !Cloud) return; ATU.st = 'vendo';
-  fetch('atualizar.php?acao=ver', { cache:'no-store' }).then(r => r.ok ? r.json() : Promise.reject()).then(j => { ATU.st = 'ok'; ATU.nova = (j && j.nova) || ''; if (UI.tab === 'ajustes') render(); })
-    .catch(() => { ATU.st = 'sem'; if (UI.tab === 'ajustes') render(); });
+/* atualização pelo GitHub: baixa o index.html mais novo do repositório, guarda no aparelho e passa a abrir por ele */
+const ATU = { st:'', nova:'', novaB:0, pronta:false }, ATU_URL = 'https://raw.githubusercontent.com/playsp223/finanas-jose/main/index.html';
+function atuCheck(forcar){
+  if (ATU.st === 'vendo' || (ATU.st && !forcar)) return; ATU.st = 'vendo';
+  fetch(ATU_URL + '?t=' + Date.now(), { cache:'no-store' }).then(r => r.ok ? r.text() : Promise.reject()).then(html => {
+    const b = +((html.match(/<meta name="fj-build" content="(\d+)"/) || [])[1] || 0), v = (html.match(/<meta name="fj-versao" content="([^"]+)"/) || [])[1] || '';
+    ATU.st = 'ok'; ATU.nova = v; ATU.novaB = b;
+    if (b > FBUILD && html.length > 50000 && /<\/html>\s*$/.test(html)) {
+      if (window.caches && navigator.serviceWorker) caches.open('fj-app').then(c => c.put('fj-latest.html', new Response(html, { headers:{ 'Content-Type':'text/html; charset=utf-8' } }))).then(() => {
+        ATU.pronta = true; const vb = $('#verbar'); vb.hidden = false; vb.innerHTML = `<span>Versão <b>${esc(v)}</b> pronta</span><button type="button" data-a="atu-go">Atualizar</button>`; if (UI.tab === 'ajustes') render();
+      }).catch(() => {});
+    }
+    if (UI.tab === 'ajustes') render();
+  }).catch(() => { ATU.st = 'sem'; if (UI.tab === 'ajustes') render(); });
 }
 function atuCard(){
   atuCheck();
-  if (!Cloud || ATU.st === 'sem') return '';
-  const vnum = v => +((String(v || '').match(/·\s*(\d+)/) || [])[1] || 0), nova = ATU.nova && vnum(ATU.nova) > vnum(FINV), indo = ATU.st === 'indo';
-  return `<div class="card ${nova ? 'blk-lime' : ''}"><h2>Atualizar esta página</h2><p class="sub">Versão no ar: <b>${esc(FINV)}</b>${ATU.st === 'vendo' ? ' · procurando versão nova…' : nova ? ' · <b>versão nova pronta: ' + esc(ATU.nova) + '</b>' : ATU.nova ? ' · já é a mais nova' : ''}</p>
-    <div class="btns"><button type="button" class="btn ${nova ? 'primary' : ''}" data-a="atu-go" ${indo ? 'disabled' : ''}>${I.refresh}${indo ? 'Atualizando…' : 'Atualizar agora'}</button></div>
-    ${ATU.msg ? `<p class="sub" style="color:var(--danger)">${esc(ATU.msg)}</p>` : ''}<p class="sub">Baixa do GitHub só a pasta do Finanças e coloca no ar. Não mexe no app nem no painel do personal.</p></div>`;
+  const nova = ATU.novaB > FBUILD;
+  return `<div class="card ${nova ? 'blk-lime' : ''}"><h2>Atualizar esta página</h2><p class="sub">Versão no ar: <b>${esc(FINV)}</b>${ATU.st === 'vendo' ? ' · procurando versão nova…' : nova ? ' · <b>versão nova pronta: ' + esc(ATU.nova) + '</b>' : ATU.st === 'ok' ? ' · já é a mais nova' : ATU.st === 'sem' ? ' · não deu para consultar agora' : ''}</p>
+    <div class="btns"><button type="button" class="btn ${nova ? 'primary' : ''}" data-a="atu-go">${I.refresh}${nova ? 'Atualizar agora' : 'Procurar atualização'}</button></div>
+    <p class="sub">O app procura a versão nova no GitHub sozinho, toda vez que abre.</p></div>`;
 }
-async function atuGo(){
-  if (ATU.st === 'indo' || !Cloud || !Cloud.auth.currentUser) return; ATU.st = 'indo'; ATU.msg = ''; render();
-  try {
-    const t = await Cloud.auth.currentUser.getIdToken(); const f = new FormData(); f.append('token', t);
-    const r = await fetch('atualizar.php?acao=atualizar', { method:'POST', cache:'no-store', body:f, headers:{ Authorization:'Bearer ' + t } });
-    const j = await r.json().catch(() => ({}));
-    if (!r.ok || !j.ok) throw new Error(j.erro || 'Não deu para atualizar agora.');
-    toast('Atualizado: ' + (j.arquivos || 0) + ' arquivos. Recarregando…'); setTimeout(() => location.reload(), 1500);
-  } catch(e){ ATU.st = 'ok'; ATU.msg = e.message || 'Não deu para atualizar agora.'; render(); }
+function atuGo(){
+  if (ATU.novaB > FBUILD && ATU.pronta) { try { sessionStorage.setItem('fj-troca', '1'); } catch(e){} location.reload(); return; }
+  atuCheck(true); toast('Procurando versão nova…'); if (UI.tab === 'ajustes') render();
 }
+if (navigator.serviceWorker && window.isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {});
+setTimeout(atuCheck, 2500);
 
 /* Ajustes em blocos: a tela mostra o painel; tocar num bloco abre só aquele cartão de edição */
 const AJ_ICO = { renda:'i-renda', guardartodomes:'i-porco', gastosfixos:'i-boleto', cartoeseconta:'i-cartoes', quemusaseucartao:'i-irmao', categorias:'i-tag', aparencia:'i-tema', atualizarestapagina:'i-atualizar', perfil:'' };
@@ -1367,7 +1379,7 @@ function painelAjustes(root){
   h += tile('categorias', 'i-tag', 'Categorias', S.cats.slice(0, 3).join(', ') + (S.cats.length > 3 ? '…' : ''), String(S.cats.length));
   h += `<button type="button" class="tl span2" data-a="trocar-pin"><span class="ib">${ico('i-cadeado')}</span><span style="display:flex;flex-direction:column;gap:2px;min-width:0;flex:1"><b>${Trava.bio ? 'Biometria' : 'Código de acesso'}</b><span class="s">${Trava.bio ? 'Pedida' : 'Pedido'} sempre que abrir o Financeiro</span></span><span class="v sm">${Trava.bio ? 'Refazer' : 'Trocar'}</span></button>`;
   if (porChave.aparencia) h += `<div class="tl span2"><span class="ib">${ico('i-tema')}</span><b style="flex:1">Aparência</b><div class="seg"><button type="button" class="${t === 'auto' ? 'on' : ''}" data-a="tema" data-k="auto">Auto</button><button type="button" class="${t === 'light' ? 'on' : ''}" data-a="tema" data-k="light">Claro</button><button type="button" class="${t === 'dark' ? 'on' : ''}" data-a="tema" data-k="dark">Escuro</button></div></div>`;
-  if (porChave.atualizarestapagina) { const vnum = v => +((String(v || '').match(/·\s*(\d+)/) || [])[1] || 0), nova = ATU.nova && vnum(ATU.nova) > vnum(FINV); h += `<button type="button" class="tl span2" data-a="aj-abrir" data-k="atualizarestapagina"><span class="ib">${ico('i-atualizar')}</span><span style="display:flex;flex-direction:column;gap:2px;min-width:0;flex:1"><b>Atualizar esta página</b><span class="s">${nova ? 'versão nova pronta: ' + esc(ATU.nova) : 'versão ' + esc(FINV)}</span></span><svg class="ico chev"><path d="M9 6l6 6-6 6"/></svg></button>`; }
+  if (porChave.atualizarestapagina) { const nova = ATU.novaB > FBUILD; h += `<button type="button" class="tl span2" data-a="aj-abrir" data-k="atualizarestapagina"><span class="ib">${ico('i-atualizar')}</span><span style="display:flex;flex-direction:column;gap:2px;min-width:0;flex:1"><b>Atualizar esta página</b><span class="s">${nova ? 'versão nova pronta: ' + esc(ATU.nova) : 'versão ' + esc(FINV)}</span></span><svg class="ico chev"><path d="M9 6l6 6-6 6"/></svg></button>`; }
   h += `</div>`;
   root.insertAdjacentHTML('afterbegin', h);
 }
