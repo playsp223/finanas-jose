@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="fj-build" content="5"><meta name="fj-versao" content="0.05">
+<meta name="fj-build" content="6"><meta name="fj-versao" content="0.06">
 <!-- Versão: a cada versão nova, suba os dois números acima. O app baixa do GitHub a mais nova e o sw.js passa a abrir por ela. -->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#120C24">
@@ -781,6 +781,75 @@ body.abriu .top,body.abriu .perfis,body.abriu .mnav,body.abriu main{animation:ap
 .emp .t i{display:block;height:100%;border-radius:999px;transform-origin:left}
 .emp .t i.f{background:#34C759}.emp .t i.d{background:#FF6B60}
 main.entra .emp .t i{animation:cresce .7s var(--ease) both;animation-delay:calc(.2s + var(--d,0ms))}
+/* ===== v0.06: "banco premium escuro" (azul-noite, menta e dourado, cartões de vidro com brilho, números grandes) ===== */
+:root{--bg:#090C13;--fg:#F3F5F9;--muted:#8D96AB;--card:#121724;--sep:rgba(255,255,255,.08);--ctl:#1A2030;--ctl-fg:#F3F5F9;--accent:#6EE7B7;--on-accent:#06140E;--lime:#6EE7B7;--input:#0E1220;--sheet:#121724;--focus:#6EE7B7;
+  --seg-on:#2A3246;--seg-on-fg:#FFFFFF;--tab-bg:#121724;--tab-fg:#8D96AB;--tab-on:rgba(110,231,183,.16);--tab-on-fg:#6EE7B7;--track:rgba(255,255,255,.07);--ouro:#E9C46A;--glass-line:rgba(255,255,255,.09);--glass-hi:rgba(255,255,255,.06);--glass-sh:rgba(0,0,0,.45);--danger:#FF6B6B;--toast-bg:#F3F5F9;--toast-fg:#090C13}
+:root[data-theme="light"]{--ouro:#8A6100}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--ouro:#8A6100}}
+:root[data-theme="dark"] .aurora i{display:none}
+:root[data-theme="dark"] .aurora{background:radial-gradient(75% 45% at 0% 0%,rgba(52,211,153,.2),transparent 65%),radial-gradient(60% 40% at 100% 0%,rgba(96,165,250,.1),transparent 65%)}
+:root[data-theme="dark"] :is(.card,.kpi,.view > .list,.ajp .tl:not(.perfil),.kp3 div,.ent,.perfil,.dk,.hint){border-color:var(--glass-line)}
+.top h1{font-size:20px}
+.top .mic{background:var(--ctl);color:var(--accent)}
+.mnav{justify-content:flex-start;gap:6px;padding-top:6px}
+.mnav .mlab,.mnav .mlab.hoje{order:-1;flex:1;max-width:none;justify-content:flex-start;text-align:left;font-size:30px;font-weight:700;letter-spacing:-.035em;padding:0;height:auto;min-height:40px;border-radius:8px}
+.mnav button:not(.mlab){background:var(--ctl)}
+/* posso gastar / total: cartão escuro de vidro com brilho menta e dourado */
+.hero3,.hero3.tot{margin:0;border-radius:28px;padding:22px 20px 20px;gap:12px;color:#FFFFFF;border:1px solid rgba(255,255,255,.1);background:radial-gradient(110% 90% at 0% 0%,rgba(110,231,183,.22),transparent 55%),radial-gradient(70% 80% at 100% 0%,rgba(233,196,106,.16),transparent 60%),linear-gradient(160deg,#151C2C,#0D111D);box-shadow:0 20px 44px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08);--fg:#FFFFFF;--muted:rgba(255,255,255,.62);--ctl:rgba(255,255,255,.1);--ctl-fg:#FFFFFF;--sep:rgba(255,255,255,.14);--accent:#6EE7B7;--on-accent:#06140E}
+.hero3.neg{background:radial-gradient(110% 90% at 0% 0%,rgba(255,107,107,.3),transparent 55%),linear-gradient(160deg,#241418,#120D11);box-shadow:0 20px 44px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08)}
+.hero3 .eyebrow,.hero3 .hd .eyebrow{color:rgba(255,255,255,.6);letter-spacing:.08em}
+.hero3 .big{font-family:'Inter',var(--font);font-size:clamp(40px,13.5vw,54px);font-weight:800;letter-spacing:-.05em;line-height:1;background:linear-gradient(180deg,#FFFFFF,#C7CCE6);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.hero3.neg .big{background-image:linear-gradient(180deg,#FFFFFF,#FFC2C2)}
+.hero3 .big small{font-size:1em;margin-right:.14em}
+.hero3 .big i{font-style:normal;font-size:.5em;letter-spacing:-.02em;opacity:.75}
+.hero3 .prog{height:8px;background:rgba(255,255,255,.1)}
+.hero3 .prog i{background:linear-gradient(90deg,#6EE7B7,#7DB8FF)}
+.hero3.neg .prog i{background:linear-gradient(90deg,#FF9A9A,#FF6B6B)}
+.hero3 .pill{background:rgba(255,255,255,.1);color:#FFFFFF}
+.hero3 .orc .ln{color:rgba(255,255,255,.72)}.hero3 .orc .ln b,.hero3 .orc .ln.tot{color:#FFFFFF}
+.hero3::after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.07),transparent)}
+.hl{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hl .mut{color:rgba(255,255,255,.6);font-size:14px}
+.pill.mint,.hero3 .pill.mint{background:rgba(110,231,183,.14);color:#6EE7B7;font-size:14px;font-weight:600;padding:7px 12px}
+.lk{border:0;background:none;font:inherit;color:var(--accent);font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:6px;padding:4px 0;align-self:flex-start}
+.lk .i{width:16px;height:16px}
+.lk.c{align-self:center;justify-content:center;padding:12px 0 4px}
+/* linhas soltas: saldo e irmão */
+.srow{display:flex;align-items:center;gap:12px;padding:16px 18px;border-radius:22px;border:1px solid var(--glass-line);background:color-mix(in srgb,var(--card) 92%,transparent);box-shadow:0 10px 28px var(--glass-sh);color:var(--fg);font:inherit;text-align:left;width:100%;transition:transform .2s var(--spring)}
+.srow:active{transform:scale(.98)}
+.srow .ico{color:var(--muted)}
+.srow .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.srow .tx b{font-weight:700;font-size:16px;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.srow.s .tx b{font-weight:500;color:var(--muted)}
+.srow .tx span{font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.srow > .i{color:var(--muted);width:18px;height:18px}
+.srow .av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#7DB8FF,#6E7BFF);color:#0B1020;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+.ouro{color:var(--ouro);font-weight:800;font-size:19px;font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap}
+.ouro.neg{color:var(--danger)}
+/* próximos pagamentos */
+.eyebrow.sec{margin:8px 4px -2px;letter-spacing:.14em;font-size:12.5px}
+.card.pp{padding:4px 18px 10px;gap:0}
+.pr{display:flex;align-items:center;gap:14px;padding:14px 0;border:0;background:none;color:var(--fg);font:inherit;text-align:left;width:100%}
+.pr + .pr{border-top:1px solid var(--sep)}
+.pr .ck{width:28px;height:28px;border-radius:9px;border:2px solid color-mix(in srgb,var(--muted) 60%,transparent);background:none;flex:none;padding:0;display:flex;align-items:center;justify-content:center;transition:transform .2s var(--spring),background .2s,border-color .2s}
+.pr button.ck:active{transform:scale(.85)}
+.pr .ck.on{background:var(--accent);border-color:var(--accent)}
+.pr .ck.on::after{content:"";width:12px;height:7px;border-left:2.5px solid var(--on-accent);border-bottom:2.5px solid var(--on-accent);transform:rotate(-45deg) translate(1px,-1px)}
+.pr .ck.fat{border:0;border-radius:6px;width:28px;height:19px;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.pr .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pr .tx b{font-weight:500;font-size:16px;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pr .tx span{font-size:13px;color:var(--muted)}.pr .tx span.bad{color:var(--danger)}
+.pr .v{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pr.paga{opacity:.55}
+/* atalhos */
+.t3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.t3 button{border:1px solid var(--glass-line);background:color-mix(in srgb,var(--card) 92%,transparent);box-shadow:0 10px 28px var(--glass-sh);color:var(--fg);font:inherit;font-size:14px;font-weight:500;border-radius:20px;padding:16px 8px;display:flex;flex-direction:column;align-items:center;gap:8px;transition:transform .2s var(--spring)}
+.t3 button:active{transform:scale(.95)}
+.t3 .i{width:24px;height:24px;color:var(--accent)}
+/* trava no mesmo clima */
+#trava{background:radial-gradient(80% 50% at 0% 0%,rgba(52,211,153,.26),transparent 65%),radial-gradient(70% 45% at 100% 100%,rgba(233,196,106,.14),transparent 65%),linear-gradient(160deg,#0C1320,#090C13)}
+#trava::before{background:radial-gradient(40% 35% at 25% 25%,rgba(110,231,183,.16),transparent 70%),radial-gradient(45% 40% at 80% 78%,rgba(125,184,255,.14),transparent 70%)}
+#trava .tv-pad button{background:rgba(255,255,255,.1)}
 @media (prefers-reduced-motion: reduce){#trava::before,#trava.sai,#splash .sp-nome,body.abriu .top,body.abriu .perfis,body.abriu .mnav,body.abriu main,#trava .tv-lock,#trava .tv-pad button,main.entra .emp .t i{animation:none}}
 </style>
 </head>
@@ -931,7 +1000,7 @@ function normalize(o){
 }
 const ls = { get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, set(k, v){ try { localStorage.setItem(k, v); } catch(e){} } };
 try { S = normalize(JSON.parse(ls.get(LS) || 'null')); } catch(e){ S = fresh(); }
-const theme = ls.get(LST); if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+const theme = ls.get(LST); if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme; else if (theme === null) document.documentElement.dataset.theme = 'dark'; // sem escolha salva: abre no escuro (o visual principal)
 
 const UI = { verRec:false, verOrc:false, ajSec:null, verMov:false, tab:'resumo', mes:nowKey(), fCart:'', fQuem:'', cartao:'', xQuem:'' };
 const cartao = id => S.cartoes.find(c => c.id === id) || { id, nome:'(cartão apagado)', cor:7, tipo:'credito' };
@@ -1232,6 +1301,7 @@ function rResumo(){
       ${UI.verOrc ? `<div class="orc"><div class="ln"><span>Renda ${o.prevConf ? 'prevista' : 'recebida'}</span><b>${esc(fmt(o.prevista))}</b></div><div class="ln"><span>− Faturas dos cartões (só minha parte)</span><b>${esc(fmt(o.faturas))}</b></div><div class="ln"><span>− Boletos${o.boletosL.length ? ' (' + esc(o.boletosL.map(f => f.nome).join(', ')) + ')' : ''}</span><b>${esc(fmt(o.boletos))}</b></div><div class="ln"><span>− Guardar este mês</span><b>${esc(fmt(o.meta))}</b></div><div class="ln tot"><span>Já gastei (fora os fixos)</span><b>${esc(fmt(o.variavel))}</b></div></div>` : ''}
       <button type="button" class="link" data-a="ver-orc">${UI.verOrc ? 'Esconder a conta' : 'Ver a conta'}</button></div>`;
   }
+  h = topoHTML(o, sa); // v0.06: o topo passou a ser montado em topoHTML (posso gastar, saldo, próximos pagamentos, irmão, atalhos); o bloco antigo acima fica sem uso
   const hTopo = h + hSetup + painelHTML(meus); h = ''; // cofrinho e contas são montados à parte e entram depois do painel
   // cofrinho
   if (o.meta && o.guardado < o.meta) {
@@ -1245,7 +1315,7 @@ function rResumo(){
   }
   // contas do mês (boleto / Pix)
   const cm = contasMes();
-  if (cm.some(x => !x.pago)) {
+  if (false && cm.some(x => !x.pago)) { // as contas do mês agora aparecem em "Próximos pagamentos", no topo
     const aberto = sum(cm.filter(x => !x.pago), x => x.f.valor), tudoPago = !aberto, totalC = sum(cm, x => x.f.valor);
     const kMin = 'simplificando-financas-contas-' + UI.mes; let min = ls.get(kMin); min = min === null ? tudoPago : min === '1';
     h += `<div class="card ${tudoPago ? 'blk-verde' : ''}" style="padding-bottom:${min ? '18px' : '8px'}"><div class="hd"><h2>Contas do mês</h2><span class="pill">${tudoPago ? 'tudo pago · ' + esc(fmt(totalC)) : 'falta ' + esc(fmt(aberto))}</span><button type="button" class="min-btn ${min ? '' : 'aberto'}" data-a="contas-min" data-k="${min ? '0' : '1'}" aria-label="${min ? 'Mostrar' : 'Minimizar'}"><svg class="i" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></div>`;
@@ -1275,7 +1345,7 @@ function rResumo(){
   }
   // cartões: lista com miniatura (toque abre o extrato)
   const totCart = Math.max(1, meus + doIrmao), n = esc(S.irmao.nome);
-  h += `<div class="card" style="padding:0;gap:0"><div class="hd" style="padding:18px 16px 8px"><h2>Meus cartões</h2><span class="pill">${esc(fmt(meus + doIrmao))}</span></div>`;
+  h += `<div class="card" id="sec-cartoes" style="padding:0;gap:0;scroll-margin-top:80px"><div class="hd" style="padding:18px 16px 8px"><h2>Meus cartões</h2><span class="pill">${esc(fmt(meus + doIrmao))}</span></div>`;
   for (const c of S.cartoes) {
     const its = gm.filter(g => g.cartao === c.id), v = sum(its, g => g.valor), vi = sum(its.filter(g => g.quem === 'irmao'), g => g.valor), f = faturaDe(c);
     const pf = c.tipo === 'conta' ? null : pagosFatura(c, f), viF = f ? f.irmao : vi, sub = c.tipo === 'conta' ? 'Débito e Pix' + (vi ? ' · ' + n + ' ' + esc(fmt(vi)) : '') : 'Crédito' + (c.fecha ? ' · fecha dia ' + c.fecha : '') + ' · eu pago ' + esc(fmt(Math.max(0, (f ? f.total : v) - viF - (pf ? pf.total : 0)))) + (viF ? ' · ' + n + ' ' + esc(fmt(viF)) : '') + ' · já pago ' + esc(fmt(pf ? pf.total : 0));
@@ -1294,6 +1364,40 @@ function rResumo(){
   if (!rm.length) h += `<p class="sub">Nenhum recebimento lançado em ${esc(monthLabel(UI.mes))}.</p>`;
   h += `</div>`;
   $('#v-resumo').innerHTML = h; animarNumeros($('#v-resumo'));
+}
+function topoHTML(o, sa){ // topo do Resumo no modelo "banco premium": posso gastar, saldo, próximos pagamentos, irmão e atalhos
+  const atual = UI.mes === nowKey(), n = esc(S.irmao.nome), comp = o.prevista > 0 ? Math.min(100, Math.max(0, Math.round((o.prevista - o.restante) / o.prevista * 100))) : 0;
+  let h = `<div class="hero3 ${o.restante < 0 ? 'neg' : ''}"><p class="eyebrow">Posso gastar${atual ? '' : ' no mês'}</p><p class="big">${fmtBig(o.restante).replace(/,(\d\d)$/, '<i>,$1</i>')}</p>
+    <div class="hl">${o.dias && o.restante > 0 ? `<span class="pill mint">${esc(fmt(o.porDia))} por dia</span>` : ''}<span class="mut">${atual ? (o.dias ? o.dias + (o.dias === 1 ? ' dia' : ' dias') + ' até o fim do mês' : 'último dia do mês') : esc(monthLabel(UI.mes))}</span></div>
+    <div class="prog"><i style="width:${comp}%"></i></div>
+    ${!o.prevista ? '<p class="sub">Informe sua renda em Ajustes para esta conta valer desde o dia 1.</p>' : o.restante < 0 ? '<p class="sub">Passou do planejado em ' + esc(fmt(-o.restante)) + '. Segura o cartão até o fim do mês.</p>' : ''}
+    ${UI.verOrc ? `<div class="orc"><div class="ln"><span>Renda ${o.prevConf ? 'prevista' : 'recebida'}</span><b>${esc(fmt(o.prevista))}</b></div><div class="ln"><span>− Faturas dos cartões (só minha parte)</span><b>${esc(fmt(o.faturas))}</b></div><div class="ln"><span>− Boletos${o.boletosL.length ? ' (' + esc(o.boletosL.map(f => f.nome).join(', ')) + ')' : ''}</span><b>${esc(fmt(o.boletos))}</b></div><div class="ln"><span>− Guardar este mês</span><b>${esc(fmt(o.meta))}</b></div><div class="ln tot"><span>Já gastei (fora os fixos)</span><b>${esc(fmt(o.variavel))}</b></div></div>` : ''}
+    <button type="button" class="lk" data-a="ver-orc">${UI.verOrc ? 'Esconder a conta' : 'Como chegamos nesse valor'}${I.chev}</button></div>`;
+  // saldo na conta
+  const sl = sa ? saldoLivre() : null;
+  h += `<button type="button" class="srow s" data-a="saldo"><svg class="ico" viewBox="0 0 24 24"><use href="#i-cartoes"/></svg><span class="tx"><b>Saldo na conta agora</b><span>${sa ? 'informado ' + esc(whenLabel(sa.last.cr)) + (sl && (sl.faturas || sl.boletos) ? ' · depois das contas ' + esc(fmt(sl.livre)) : '') : 'toque para informar'}</span></span><span class="ouro ${sa && sa.est < 0 ? 'neg' : ''}">${sa ? esc(fmt(sa.est)) : '—'}</span></button>`;
+  if (sa && sa.itens.length) {
+    h += `<button type="button" class="lk c" data-a="ver-mov">${UI.verMov ? 'Esconder' : 'Ver o que mudou no saldo (' + sa.itens.length + ')'}</button>`;
+    if (UI.verMov) h += `<div class="list">${sa.itens.map(i => `<button type="button" class="row" data-a="${i.a}" data-k="${i.id}"><span class="tx"><b>${esc(i.nome)}</b><span>${esc(dayLabel(i.data))}</span></span><span class="val">${i.sinal > 0 ? '+' : '−'}${esc(fmt(i.valor))}</span></button>`).join('')}</div>`;
+  }
+  // próximos pagamentos: contas (boleto/Pix) em aberto e o que falta de cada fatura
+  const cm = contasMes(), abertas = cm.filter(x => !x.pago), pagas = cm.filter(x => x.pago), gm = gastosMes();
+  const fats = S.cartoes.filter(c => c.tipo !== 'conta').map(c => { const f = faturaDe(c), pf = pagosFatura(c, f), tot = f ? f.total : sum(gm.filter(g => g.cartao === c.id), g => g.valor), ir = f ? f.irmao : sum(gm.filter(g => g.cartao === c.id && g.quem === 'irmao'), g => g.valor); return { c, ir, falta:Math.max(0, tot - ir - (pf ? pf.total : 0)) }; }).filter(x => x.falta > 0);
+  if (abertas.length || fats.length || pagas.length) {
+    h += `<p class="eyebrow sec">Próximos pagamentos</p><div class="card pp">`;
+    for (const x of abertas) h += `<div class="pr"><button type="button" class="ck" data-a="pagar-conta" data-k="${x.f.id}" aria-label="Marcar ${esc(x.f.nome)} como paga"></button><span class="tx"><b>${esc(x.f.nome)}</b><span class="${x.st === 'atrasada' ? 'bad' : ''}">${x.st === 'atrasada' ? 'atrasada há ' + (-x.dias) + (x.dias === -1 ? ' dia' : ' dias') : 'dia ' + x.f.dia} · conta${x.f.quem === 'irmao' ? ' · ' + n : ''}</span></span><span class="v">${esc(fmt(x.f.valor))}</span></div>`;
+    for (const x of fats) h += `<button type="button" class="pr" data-a="ver-cartao" data-k="${x.c.id}"><span class="ck fat" style="background:${corVis(x.c)}"></span><span class="tx"><b>Fatura ${esc(x.c.nome)}</b><span>${x.c.fecha ? 'fecha dia ' + x.c.fecha : 'cartão de crédito'}${x.ir ? ' · sua parte' : ''}</span></span><span class="v">${esc(fmt(x.falta))}</span></button>`;
+    if (!abertas.length && !fats.length) h += `<p class="sub" style="padding:14px 0 4px;text-align:center">Tudo pago este mês.</p>`;
+    if (UI.verPagas) for (const x of pagas) h += `<div class="pr paga"><button type="button" class="ck on" data-a="despagar-conta" data-k="${x.pago.id}" aria-label="Desfazer o pagamento de ${esc(x.f.nome)}"></button><span class="tx"><b>${esc(x.f.nome)}</b><span>paga em ${esc(shortDate(x.pago.data))}</span></span><span class="v">${esc(fmt(x.f.valor))}</span></div>`;
+    if (pagas.length) h += `<button type="button" class="lk c" data-a="ver-pagas">${UI.verPagas ? 'Esconder as pagas' : 'Ver ' + (pagas.length === 1 ? 'a 1 já paga' : 'as ' + pagas.length + ' já pagas')}</button>`;
+    h += `</div>`;
+  }
+  // irmão
+  const pend = irmaoPendente();
+  if (pend.deve > 0) h += `<button type="button" class="srow" data-a="tab" data-k="irmao"><span class="av">${esc((S.irmao.nome || '?').charAt(0).toUpperCase())}</span><span class="tx"><b>${n}: ${esc(fmt(pend.deve))}</b><span>dos seus cartões · cobrar</span></span>${I.chev}</button>`;
+  // atalhos
+  h += `<div class="t3"><button type="button" data-a="ir-cartoes"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10.5h18"/></svg>Cartões</button><button type="button" data-a="cal-mes"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>Mês</button><button type="button" data-a="importar"><svg class="i" viewBox="0 0 24 24"><path d="M7 3.5h7l4 4V19a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 19V5a1.5 1.5 0 0 1 1-1.5zM14 3.5v4h4"/></svg>Importar</button></div>`;
+  return h;
 }
 /* ===== empresas: trocar (toque ou deslize) e a tela Total ===== */
 function irPerfil(i){ // 0, 1, 2 = empresas; 3 = Total
@@ -2166,6 +2270,8 @@ document.addEventListener('click', ev => {
   const a = b.dataset.a, k = b.dataset.k;
   if (UI.total && ['novo-gasto', 'voz', 'nova-receita', 'importar', 'saldo'].includes(a)) { UI.total = false; render(); toast('Lançando em ' + perfis()[PERFIL] + '.'); } // no Total não se lança: volta para a empresa aberta
   if (a === 'perfil') { irPerfil(+k); return; }
+  if (a === 'ver-pagas') { UI.verPagas = !UI.verPagas; render(); return; }
+  if (a === 'ir-cartoes') { const el = $('#sec-cartoes'); if (el) el.scrollIntoView({ behavior:'smooth', block:'start' }); return; }
   if (a === 'perfil-nome') { const ns = perfis(), n = prompt('Nome desta aba:', ns[PERFIL]); if (n && n.trim()) { ns[PERFIL] = n.trim().slice(0, 18); ls.set('financeiro-jose-perfis', JSON.stringify(ns)); render(); } return; }
   if (a === 'tab') { // troca de tela com deslize: para a frente ou para trás, conforme a ordem das abas
     const ord = ['resumo', 'gastos', 'irmao', 'ajustes'], de = ord.indexOf(UI.tab === 'cartao' ? 'resumo' : UI.tab), para = ord.indexOf(k), m = document.querySelector('main');
