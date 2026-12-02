@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="fj-build" content="3"><meta name="fj-versao" content="0.03">
+<meta name="fj-build" content="4"><meta name="fj-versao" content="0.04">
 <!-- Versão: a cada versão nova, suba os dois números acima. O app baixa do GitHub a mais nova e o sw.js passa a abrir por ela. -->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#120C24">
@@ -721,7 +721,40 @@ body{letter-spacing:-.01em}
 @keyframes tela-sai-t{to{transform:translateX(26%);opacity:0}}
 @keyframes tela-entra-t{from{transform:translateX(-60%);opacity:0}}
 main.entra.vt .view:not([hidden]) > *{animation:none}
-@media (prefers-reduced-motion: reduce){#trava::before,#trava.sai{animation:none}}
+/* v0.04: abertura sem moeda (o app "abre" crescendo, como no iPhone), teclas da trava entrando, Total das empresas */
+#splash .sp-nome{font-size:30px;font-weight:800;letter-spacing:-.04em;color:var(--fg);animation:sp-nome .5s var(--ios) both}
+@keyframes sp-nome{from{opacity:0;transform:scale(.86)}}
+#splash.sai{transform:scale(1.25);transition:opacity .4s ease,visibility .4s,transform .45s var(--ios)}
+body.abriu .top,body.abriu .perfis,body.abriu .mnav,body.abriu main{animation:app-abre .6s var(--ios) both}
+@keyframes app-abre{from{transform:scale(.9);opacity:0}}
+#trava .tv-lock{animation:tecla-entra .5s var(--ios) both}
+#trava .tv-pad button{animation:tecla-entra .45s var(--ios) both}
+#trava .tv-pad button:nth-child(n+4){animation-delay:.04s}#trava .tv-pad button:nth-child(n+7){animation-delay:.08s}#trava .tv-pad button:nth-child(n+10){animation-delay:.12s}
+@keyframes tecla-entra{from{transform:scale(.6);opacity:0}}
+.perfis .tt{flex:none;width:36px;height:36px;border-radius:50%;border:0;background:var(--ctl);color:var(--fg);font:inherit;font-family:var(--redonda);font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center;transition:background .3s var(--ease),color .3s var(--ease),transform .2s var(--spring)}
+.perfis .tt:active{transform:scale(.9)}
+.perfis .tt.on{background:var(--accent);color:var(--on-accent);box-shadow:0 6px 16px color-mix(in srgb,var(--accent) 40%,transparent)}
+.hero3.tot{padding-bottom:20px}
+.tk{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.tk div{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.26);border-radius:18px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.tk span{font-size:11.5px;font-weight:600;color:rgba(255,255,255,.88)}
+.tk b{font-family:var(--redonda);font-size:18px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.emps{display:flex;flex-direction:column}
+.emp{border:0;background:none;font:inherit;color:var(--fg);text-align:left;padding:14px 0;display:flex;flex-direction:column;gap:8px;width:100%}
+.emp + .emp{border-top:1px solid var(--sep)}
+.emp .l{display:flex;align-items:center;gap:8px}
+.emp .l b{flex:1;font-size:16px;font-weight:700;letter-spacing:-.02em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.emp .l .v{font-family:var(--redonda);font-weight:800;white-space:nowrap;color:#1F8A3B;color:light-dark(#1F8A3B,#30D158)}
+.emp .l .v.neg{color:var(--danger)}
+.emp .l .i{width:16px;height:16px;color:var(--muted)}
+.emp .ln{display:grid;grid-template-columns:84px 1fr auto;align-items:center;gap:8px;font-size:12.5px}
+.emp .ln em{font-style:normal;color:var(--muted);font-weight:600}
+.emp .ln .n{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.emp .t{height:8px;border-radius:999px;background:var(--ctl);overflow:hidden}
+.emp .t i{display:block;height:100%;border-radius:999px;transform-origin:left}
+.emp .t i.f{background:#34C759}.emp .t i.d{background:#FF6B60}
+main.entra .emp .t i{animation:cresce .7s var(--ease) both;animation-delay:calc(.2s + var(--d,0ms))}
+@media (prefers-reduced-motion: reduce){#trava::before,#trava.sai,#splash .sp-nome,body.abriu .top,body.abriu .perfis,body.abriu .mnav,body.abriu main,#trava .tv-lock,#trava .tv-pad button,main.entra .emp .t i{animation:none}}
 </style>
 </head>
 <body>
@@ -738,7 +771,7 @@ main.entra.vt .view:not([hidden]) > *{animation:none}
 </defs></svg>
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <div id="trava" hidden role="dialog" aria-modal="true" aria-label="Destravar o Financeiro"></div>
-<div id="splash" aria-hidden="true"><span class="sp-logo"></span></div>
+<div id="splash" aria-hidden="true"><span class="sp-nome">Financeiro</span></div>
 <div id="gate" class="gate" hidden></div>
 
 <header class="top">
@@ -760,6 +793,7 @@ main.entra.vt .view:not([hidden]) > *{animation:none}
   <section class="view" id="v-gastos" hidden></section>
   <section class="view" id="v-irmao" hidden></section>
   <section class="view" id="v-ajustes" hidden></section>
+  <section class="view" id="v-total" hidden></section>
 </main>
 
 <nav class="tabs" aria-label="Seções">
@@ -827,9 +861,8 @@ function moeda3d(){ // moeda grossa (como a de R$ 1) para girar na abertura
   const camadas = ''; // sem borda grossa: só o cifrão girando, fino e simples
   return `<div class="m3d">${camadas}<span class="fc fr">${logo()}</span><span class="fc bk">${logo()}</span></div>`;
 }
-$('#splash .sp-logo').innerHTML = moeda3d();
 const SPLASH_T0 = Date.now();
-function tirarSplash(){ const sp = $('#splash'); if (!sp || sp.dataset.saindo) return; sp.dataset.saindo = '1'; setTimeout(() => { sp.classList.add('sai'); setTimeout(() => sp.remove(), 450); }, Math.max(0, 1100 - (Date.now() - SPLASH_T0))); }
+function tirarSplash(){ const sp = $('#splash'); if (!sp || sp.dataset.saindo) return; sp.dataset.saindo = '1'; setTimeout(() => { sp.classList.add('sai'); document.body.classList.add('abriu'); setTimeout(() => sp.remove(), 450); }, Math.max(0, 500 - (Date.now() - SPLASH_T0))); }
 setTimeout(tirarSplash, 9000); document.querySelector('.top .mic').innerHTML = I.mic;
 
 /* ========== estado ========== */
@@ -837,10 +870,10 @@ const FINV = (document.querySelector('meta[name="fj-versao"]') || {}).content ||
 $('#ver').textContent = 'v' + FINV;
 const DONO = { nome:'José', iniciais:'JO' }; // perfil único desta página
 // abas de cima (CNPJ 1, 2, 3): cada uma guarda seus próprios dados, separados
-const PERFIL = (() => { try { return Math.min(2, Math.max(0, parseInt(localStorage.getItem('financeiro-jose-perfil') || '0', 10) || 0)); } catch(e){ return 0; } })();
-const SUF = PERFIL ? '-p' + PERFIL : '';
+let PERFIL = (() => { try { return Math.min(2, Math.max(0, parseInt(localStorage.getItem('financeiro-jose-perfil') || '0', 10) || 0)); } catch(e){ return 0; } })();
+let SUF = PERFIL ? '-p' + PERFIL : '';
 const perfis = () => { let n = null; try { n = JSON.parse(localStorage.getItem('financeiro-jose-perfis') || 'null'); } catch(e){} return ['SGC', 'Smart', 'Gama'].map((d, i) => (Array.isArray(n) && typeof n[i] === 'string' && n[i].trim()) || d); };
-const LS = 'simplificando-financas' + SUF, LST = 'simplificando-financas-tema';
+let LS = 'simplificando-financas' + SUF; const LST = 'simplificando-financas-tema';
 const CATS = ['Mercado', 'Alimentação', 'Transporte', 'Casa', 'Lazer', 'Saúde', 'Roupas', 'Assinaturas', 'Outros'];
 function fresh(){
   return {
@@ -1129,8 +1162,10 @@ function render(){
   $('#mlab').textContent = monthLabel(UI.mes);
   $('#mlab').classList.toggle('hoje', UI.mes === nowKey());
   $('#mnav').hidden = UI.tab === 'ajustes';
-  $('#perfis').innerHTML = `<div class="segi">` + perfis().map((n, i) => `<button type="button" class="pf ${i === PERFIL ? 'on' : ''}" role="tab" aria-selected="${i === PERFIL}" data-a="perfil" data-k="${i}">${esc(n)}</button>`).join('') + `</div><button type="button" class="ed" data-a="perfil-nome" aria-label="Mudar o nome desta aba"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>`;
+  $('#perfis').innerHTML = `<div class="segi">` + perfis().map((n, i) => `<button type="button" class="pf ${i === PERFIL && !UI.total ? 'on' : ''}" role="tab" aria-selected="${i === PERFIL && !UI.total}" data-a="perfil" data-k="${i}">${esc(n)}</button>`).join('') + `</div><button type="button" class="tt ${UI.total ? 'on' : ''}" data-a="perfil" data-k="3" aria-label="Total das empresas" title="Total">$</button><button type="button" class="ed" data-a="perfil-nome" aria-label="Mudar o nome desta aba"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>`;
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.k === UI.tab || (UI.tab === 'cartao' && t.dataset.k === 'resumo')));
+  $('#v-total').hidden = !UI.total;
+  if (UI.total) { for (const k of ['resumo', 'gastos', 'irmao', 'ajustes']) $('#v-' + k).hidden = true; document.querySelectorAll('.tab').forEach(t => t.classList.remove('on')); $('#mnav').hidden = false; rTotal(); return; }
   for (const k of ['resumo', 'gastos', 'irmao', 'ajustes']) $('#v-' + k).hidden = k !== UI.tab && !(k === 'resumo' && UI.tab === 'cartao');
   ({ resumo:rResumo, gastos:rGastos, irmao:rIrmao, ajustes:rAjustes, cartao:rCartao })[UI.tab]();
 }
@@ -1227,6 +1262,47 @@ function rResumo(){
   h += `</div>`;
   $('#v-resumo').innerHTML = h; animarNumeros($('#v-resumo'));
 }
+/* ===== empresas: trocar (toque ou deslize) e a tela Total ===== */
+function irPerfil(i){ // 0, 1, 2 = empresas; 3 = Total
+  const atual = UI.total ? 3 : PERFIL; if (i === atual || i < 0 || i > 3 || i !== Math.round(i)) return;
+  const vai = () => {
+    if (i === 3) UI.total = true;
+    else {
+      UI.total = false;
+      if (i !== PERFIL) {
+        ls.set('financeiro-jose-perfil', String(i));
+        if (Cloud) { try { sessionStorage.setItem('fj-troca', '1'); } catch(e){} location.reload(); return; } // com a nuvem ligada, cada empresa reconecta ao seu próprio documento
+        PERFIL = i; SUF = i ? '-p' + i : ''; LS = 'simplificando-financas' + SUF;
+        try { S = normalize(JSON.parse(ls.get(LS) || 'null')); } catch(e){ S = fresh(); }
+        if (UI.tab === 'cartao') UI.tab = 'resumo'; UI.cartao = ''; UI.fCart = ''; UI.ajSec = null; UI.verMov = false;
+      }
+    }
+    window.scrollTo({ top:0 }); render(); entra();
+  };
+  const m = document.querySelector('main');
+  if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.dataset.dir = i > atual ? 'frente' : 'tras'; m.classList.add('vt');
+    const t = document.startViewTransition(vai); t.ready.catch(() => {}); t.finished.catch(() => {}).finally(() => m.classList.remove('vt'));
+  } else vai();
+}
+function dadosPerfil(i){ if (i === PERFIL) return S; try { return normalize(JSON.parse(ls.get('simplificando-financas' + (i ? '-p' + i : '')) || 'null')); } catch(e){ return fresh(); } }
+function rTotal(){ // soma das três empresas no mês escolhido
+  const ns = perfis(), L = ns.map((nome, i) => { const d = dadosPerfil(i), fat = sum(d.receitas.filter(inMes), r => r.valor), desp = sum(d.gastos.filter(inMes).filter(g => g.quem !== 'irmao'), g => g.valor); return { i, nome, fat, desp, res:fat - desp }; });
+  const fat = sum(L, x => x.fat), desp = sum(L, x => x.desp), res = fat - desp, mx = Math.max(1, ...L.map(x => Math.max(x.fat, x.desp)));
+  let h = `<div class="hero3 tot ${res < 0 ? 'neg' : ''}"><div class="hd"><p class="eyebrow">Total das empresas</p><span class="pill">${esc(monthLabel(UI.mes))}</span></div><p class="big">${fmtBig(res)}</p><p class="sub">Resultado do mês: faturamento menos despesas de ${esc(ns.join(', '))}.</p>
+    <div class="tk"><div><span>Faturamento</span><b>${esc(fmt(fat))}</b></div><div><span>Despesas</span><b>${esc(fmt(desp))}</b></div></div></div>`;
+  h += `<div class="card"><div class="hd"><h2>Por empresa</h2></div><div class="emps">` + L.map((x, k) => `<button type="button" class="emp" data-a="perfil" data-k="${x.i}" style="--d:${k * 80}ms"><span class="l"><b>${esc(x.nome)}</b><span class="v ${x.res < 0 ? 'neg' : ''}">${x.res < 0 ? '−' : ''}${esc(fmt(Math.abs(x.res)))}</span>${I.chev}</span>
+    <span class="ln"><em>Faturamento</em><span class="t"><i class="f" style="width:${Math.round(x.fat / mx * 100)}%"></i></span><span class="n">${esc(fmt(x.fat))}</span></span>
+    <span class="ln"><em>Despesas</em><span class="t"><i class="d" style="width:${Math.round(x.desp / mx * 100)}%"></i></span><span class="n">${esc(fmt(x.desp))}</span></span></button>`).join('') + `</div><p class="sub">Toque numa empresa para abrir. Deslize a tela para o lado para passar de uma para a outra.</p></div>`;
+  $('#v-total').innerHTML = h;
+}
+(() => { // deslizar o dedo para o lado passa para a empresa vizinha (a última parada é o Total)
+  let x0 = 0, y0 = 0, t0 = 0, ok = false;
+  document.addEventListener('touchstart', e => { const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; t0 = Date.now();
+    ok = e.touches.length === 1 && x0 > 24 && x0 < innerWidth - 24 && !document.body.classList.contains('locked') && $('#sheet').hidden && !e.target.closest('.swp,.chips.scroll,.tabs,input,textarea,select,.ring,.cc'); }, { passive:true });
+  document.addEventListener('touchend', e => { if (!ok) return; ok = false; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0;
+    if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 2 || Date.now() - t0 > 700) return; irPerfil((UI.total ? 3 : PERFIL) + (dx < 0 ? 1 : -1)); }, { passive:true });
+})();
 function painelHTML(meus){ // números do mês + curva do gasto acumulado
   const [y, m] = UI.mes.split('-').map(Number), ult = new Date(y, m, 0).getDate(), atual = UI.mes === nowKey();
   const diaHoje = atual ? +todayISO().slice(8, 10) : ult, top = catsMes()[0], meusG = gastosMes().filter(g => g.quem !== 'irmao');
@@ -2052,11 +2128,12 @@ document.addEventListener('click', ev => {
   const vz = ev.target.closest('[data-voz]'); if (vz) { vozNoCampo(vz.dataset.voz, vz); return; }
   const b = ev.target.closest('[data-a]'); if (!b) return;
   const a = b.dataset.a, k = b.dataset.k;
-  if (a === 'perfil') { if (+k !== PERFIL) { ls.set('financeiro-jose-perfil', String(+k)); try { sessionStorage.setItem('fj-troca', '1'); } catch(e){} location.reload(); } return; }
+  if (UI.total && ['novo-gasto', 'voz', 'nova-receita', 'importar', 'saldo'].includes(a)) { UI.total = false; render(); toast('Lançando em ' + perfis()[PERFIL] + '.'); } // no Total não se lança: volta para a empresa aberta
+  if (a === 'perfil') { irPerfil(+k); return; }
   if (a === 'perfil-nome') { const ns = perfis(), n = prompt('Nome desta aba:', ns[PERFIL]); if (n && n.trim()) { ns[PERFIL] = n.trim().slice(0, 18); ls.set('financeiro-jose-perfis', JSON.stringify(ns)); render(); } return; }
   if (a === 'tab') { // troca de tela com deslize: para a frente ou para trás, conforme a ordem das abas
     const ord = ['resumo', 'gastos', 'irmao', 'ajustes'], de = ord.indexOf(UI.tab === 'cartao' ? 'resumo' : UI.tab), para = ord.indexOf(k), m = document.querySelector('main');
-    const vai = () => { UI.tab = k; if (k === 'ajustes') UI.ajSec = null; window.scrollTo({ top:0 }); render(); entra(); };
+    const vai = () => { UI.total = false; UI.tab = k; if (k === 'ajustes') UI.ajSec = null; window.scrollTo({ top:0 }); render(); entra(); };
     if (para !== de && document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.documentElement.dataset.dir = para > de ? 'frente' : 'tras'; m.classList.add('vt');
       const t = document.startViewTransition(vai); t.ready.catch(() => {}); t.finished.catch(() => {}).finally(() => m.classList.remove('vt')); // se a animação não puder rodar, a troca acontece do mesmo jeito
