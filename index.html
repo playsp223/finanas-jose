@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="fj-build" content="1"><meta name="fj-versao" content="0.01">
+<meta name="fj-build" content="2"><meta name="fj-versao" content="0.02">
 <!-- Versão: a cada versão nova, suba os dois números acima. O app baixa do GitHub a mais nova e o sw.js passa a abrir por ela. -->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#120C24">
@@ -648,6 +648,80 @@ main.entra .week i{animation:sobebarra .6s var(--ease) both;transform-origin:bot
 #trava .tv-link{border:0;background:none;color:var(--muted);font:inherit;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:10px;min-height:44px}
 #trava .tv-link:empty{display:none}
 @media (prefers-reduced-motion: reduce){.aurora i,.fab,.hero3::after,.tab.on .i,#trava .tv-bio::before,main.entra .view:not([hidden]) > *{animation:none}}
+/* ===== v0.02: visual inspirado no iPhone (fonte do sistema, fundo cinza claro, cartões limpos, vidro só nas barras) ===== */
+:root{--font:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',system-ui,'Inter','Segoe UI',Roboto,sans-serif;--redonda:ui-rounded,'SF Pro Rounded',var(--font);--ios:cubic-bezier(.32,.72,0,1);
+  --bg:#000000;--fg:#FFFFFF;--muted:#98989F;--card:#1C1C1E;--sep:#38383A;--ctl:#2C2C2E;--ctl-fg:#FFFFFF;--accent:#7D7AFF;--on-accent:#0B0B1A;--lime:#7D7AFF;--input:#1C1C1E;--sheet:#1C1C1E;--focus:#7D7AFF;
+  --seg-on:#636366;--seg-on-fg:#FFFFFF;--tab-bg:#1C1C1E;--tab-fg:#98989F;--tab-on:rgba(125,122,255,.24);--tab-on-fg:#B4B2FF;--track:rgba(118,118,128,.24);--au-op:.14;--danger:#FF453A;--ok:#30D158;--warn:#FF9F0A;
+  --toast-bg:#F2F2F7;--toast-fg:#000000;--glass-line:rgba(255,255,255,.1);--glass-hi:rgba(255,255,255,.08);--glass-sh:rgba(0,0,0,.4)}
+:root[data-theme="light"]{--bg:#F2F2F7;--fg:#1C1C1E;--muted:#6E6E73;--card:#FFFFFF;--sep:rgba(60,60,67,.16);--ctl:rgba(118,118,128,.12);--ctl-fg:#1C1C1E;--accent:#5856D6;--on-accent:#FFFFFF;--input:#FFFFFF;--sheet:#F2F2F7;--focus:#5856D6;
+  --seg-on:#FFFFFF;--seg-on-fg:#1C1C1E;--tab-bg:#FFFFFF;--tab-fg:#6E6E73;--tab-on:rgba(88,86,214,.14);--tab-on-fg:#5856D6;--track:rgba(118,118,128,.12);--au-op:.26;--danger:#D70015;--toast-bg:#1C1C1E;--toast-fg:#FFFFFF;--glass-line:rgba(255,255,255,.7);--glass-hi:rgba(255,255,255,.9);--glass-sh:rgba(0,0,0,.06);--tab-shadow:0 10px 30px rgba(0,0,0,.12)}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--bg:#F2F2F7;--fg:#1C1C1E;--muted:#6E6E73;--card:#FFFFFF;--sep:rgba(60,60,67,.16);--ctl:rgba(118,118,128,.12);--ctl-fg:#1C1C1E;--accent:#5856D6;--on-accent:#FFFFFF;--input:#FFFFFF;--sheet:#F2F2F7;--focus:#5856D6;
+  --seg-on:#FFFFFF;--seg-on-fg:#1C1C1E;--tab-bg:#FFFFFF;--tab-fg:#6E6E73;--tab-on:rgba(88,86,214,.14);--tab-on-fg:#5856D6;--track:rgba(118,118,128,.12);--au-op:.26;--danger:#D70015;--toast-bg:#1C1C1E;--toast-fg:#FFFFFF;--glass-line:rgba(255,255,255,.7);--glass-hi:rgba(255,255,255,.9);--glass-sh:rgba(0,0,0,.06);--tab-shadow:0 10px 30px rgba(0,0,0,.12)}}
+body{letter-spacing:-.01em}
+.top h1{font-size:27px;font-weight:800;letter-spacing:-.035em}
+.top h1 small{font-weight:600;letter-spacing:.04em}
+.big,.dk b,.kpi b{font-family:var(--redonda)}
+.eyebrow{letter-spacing:.04em;font-weight:600}
+/* cartões: brancos e limpos, sombra bem leve */
+.card,.kpi,.view > .list,.ajp .tl:not(.perfil),.kp3 div,.ent,.perfil,.dk,.hint{background:color-mix(in srgb,var(--card) 92%,transparent);border-color:transparent;border-radius:22px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 28px var(--glass-sh)}
+.card h2{font-size:18px;font-weight:700;letter-spacing:-.02em}
+.btn{font-weight:600}.btn.primary{box-shadow:0 6px 16px color-mix(in srgb,var(--accent) 30%,transparent)}
+/* abas CNPJ: controle segmentado */
+.perfis{gap:8px}
+.segi{flex:1;min-width:0;display:flex;gap:2px;padding:2px;border-radius:11px;background:var(--track)}
+.perfis .pf{border:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;height:32px;border-radius:9px;color:var(--fg);font-weight:600;font-size:13px}
+.perfis .pf.on{background:var(--seg-on);color:var(--seg-on-fg);box-shadow:0 1px 4px rgba(0,0,0,.14),0 0 0 .5px rgba(0,0,0,.04);font-weight:700}
+.perfis .ed{width:36px;height:36px}
+.mnav button{background:transparent}.mnav .mlab{font-weight:700;font-size:15px}
+/* barra de baixo: vidro, aba ativa com tinta */
+.tab.on{background:var(--tab-on);color:var(--tab-on-fg)}
+.tab{font-weight:600}
+/* saldo: cartão tipo carteira */
+.hero3{margin:0;border-radius:28px;padding:20px 20px 62px;background:linear-gradient(135deg,#4F46E5 0%,#7C3AED 55%,#C026D3 100%);color:#FFFFFF;--fg:#FFFFFF;--muted:rgba(255,255,255,.84);--ctl:rgba(255,255,255,.2);--ctl-fg:#FFFFFF;--sep:rgba(255,255,255,.25);--accent:#FFFFFF;--on-accent:#4F46E5;--card:rgba(255,255,255,.16);box-shadow:0 18px 40px rgba(88,60,220,.32),inset 0 1px 0 rgba(255,255,255,.3)}
+.hero3.neg{background:linear-gradient(135deg,#B91C1C 0%,#DC2626 55%,#C2410C 100%);box-shadow:0 18px 40px rgba(200,40,40,.3),inset 0 1px 0 rgba(255,255,255,.3)}
+.hero3 .hd .eyebrow{color:rgba(255,255,255,.9)}.hero3 .big{color:#FFFFFF;font-size:44px}
+.hero3 .btn{background:rgba(255,255,255,.22);color:#FFFFFF;box-shadow:none}.hero3 .btn.primary{background:#FFFFFF;color:#4F46E5}
+.hero3 .pill{background:rgba(255,255,255,.22);color:#FFFFFF}
+.hero3 .list{background:rgba(255,255,255,.16)}.hero3 .row{color:#FFFFFF}
+.hero3::after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent)}
+.qa button{color:#FFFFFF}
+.qa .qi{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.34);box-shadow:none;color:#FFFFFF;border-radius:50%}
+.qa button:first-child .qi{background:#FFFFFF;color:#4F46E5;border-color:transparent;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.float3{box-shadow:0 1px 2px rgba(0,0,0,.05),0 14px 34px rgba(0,0,0,.12)}
+/* folhas */
+.sheet{background:color-mix(in srgb,var(--sheet) 88%,transparent);border-radius:30px 30px 0 0;animation:up .42s var(--ios)}
+@media (min-width:600px){.sheet{border-radius:30px}}
+.sheet .grab{width:38px;background:color-mix(in srgb,var(--fg) 22%,transparent)}
+/* tela de desbloqueio, como a do iPhone */
+#trava{overflow:hidden;background:linear-gradient(160deg,#1B1464 0%,#5E2BD9 48%,#C026D3 100%);color:#FFFFFF;--fg:#FFFFFF;--muted:rgba(255,255,255,.8);--card:rgba(255,255,255,.16);--accent:#FFFFFF;--glass-line:rgba(255,255,255,.3);--glass-hi:rgba(255,255,255,.3);--glass-sh:rgba(0,0,0,.25);gap:10px}
+#trava::before{content:"";position:absolute;inset:-25%;background:radial-gradient(40% 35% at 22% 22%,rgba(255,255,255,.2),transparent 70%),radial-gradient(45% 40% at 82% 78%,rgba(255,110,190,.34),transparent 70%);animation:au1 18s ease-in-out infinite alternate;pointer-events:none}
+#trava > *{position:relative}
+#trava .tv-lock{width:30px;height:30px;color:#FFFFFF;margin-bottom:4px}
+#trava .tv-lock svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#trava .tv-corpo{gap:12px}
+#trava h2{font-size:20px;font-weight:600;letter-spacing:-.01em}
+#trava .tv-sub{color:rgba(255,255,255,.8)}#trava .tv-sub.err{color:#FFD9DC}
+#trava .tv-dots{gap:22px;margin:10px 0 18px}
+#trava .tv-dots i{width:13px;height:13px;box-shadow:inset 0 0 0 1.5px #FFFFFF}#trava .tv-dots i.on{background:#FFFFFF}
+#trava .tv-pad{grid-template-columns:repeat(3,78px);gap:18px 24px}
+#trava .tv-pad button{height:78px;background:rgba(255,255,255,.17);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);color:#FFFFFF;font-size:34px;font-weight:400;box-shadow:none;transition:background .25s}
+#trava .tv-pad button:active{background:rgba(255,255,255,.5);transform:none;transition:none}
+#trava .tv-pad button.lt{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;color:#FFFFFF;font-size:15px;font-weight:500}
+#trava .tv-link{color:#FFFFFF}
+#trava.sai{animation:destrava .46s var(--ios) forwards;pointer-events:none}
+@keyframes destrava{to{transform:translateY(-100%)}}
+/* troca de tela: a tela antiga sai para um lado e a nova entra pelo outro; topo e barra de baixo ficam parados */
+.top{view-transition-name:fj-topo}.tabs{view-transition-name:fj-abas}main{view-transition-name:fj-tela}
+::view-transition-old(fj-tela){animation:tela-sai .34s var(--ios) both}
+::view-transition-new(fj-tela){animation:tela-entra .34s var(--ios) both}
+[data-dir="tras"]::view-transition-old(fj-tela){animation-name:tela-sai-t}
+[data-dir="tras"]::view-transition-new(fj-tela){animation-name:tela-entra-t}
+@keyframes tela-sai{to{transform:translateX(-26%);opacity:0}}
+@keyframes tela-entra{from{transform:translateX(60%);opacity:0}}
+@keyframes tela-sai-t{to{transform:translateX(26%);opacity:0}}
+@keyframes tela-entra-t{from{transform:translateX(-60%);opacity:0}}
+main.entra.vt .view:not([hidden]) > *{animation:none}
+@media (prefers-reduced-motion: reduce){#trava::before,#trava.sai{animation:none}}
 </style>
 </head>
 <body>
@@ -1055,7 +1129,7 @@ function render(){
   $('#mlab').textContent = monthLabel(UI.mes);
   $('#mlab').classList.toggle('hoje', UI.mes === nowKey());
   $('#mnav').hidden = UI.tab === 'ajustes';
-  $('#perfis').innerHTML = perfis().map((n, i) => `<button type="button" class="pf ${i === PERFIL ? 'on' : ''}" role="tab" aria-selected="${i === PERFIL}" data-a="perfil" data-k="${i}">${esc(n)}</button>`).join('') + `<button type="button" class="ed" data-a="perfil-nome" aria-label="Mudar o nome desta aba"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>`;
+  $('#perfis').innerHTML = `<div class="segi">` + perfis().map((n, i) => `<button type="button" class="pf ${i === PERFIL ? 'on' : ''}" role="tab" aria-selected="${i === PERFIL}" data-a="perfil" data-k="${i}">${esc(n)}</button>`).join('') + `</div><button type="button" class="ed" data-a="perfil-nome" aria-label="Mudar o nome desta aba"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>`;
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.k === UI.tab || (UI.tab === 'cartao' && t.dataset.k === 'resumo')));
   for (const k of ['resumo', 'gastos', 'irmao', 'ajustes']) $('#v-' + k).hidden = k !== UI.tab && !(k === 'resumo' && UI.tab === 'cartao');
   ({ resumo:rResumo, gastos:rGastos, irmao:rIrmao, ajustes:rAjustes, cartao:rCartao })[UI.tab]();
@@ -1980,7 +2054,14 @@ document.addEventListener('click', ev => {
   const a = b.dataset.a, k = b.dataset.k;
   if (a === 'perfil') { if (+k !== PERFIL) { ls.set('financeiro-jose-perfil', String(+k)); try { sessionStorage.setItem('fj-troca', '1'); } catch(e){} location.reload(); } return; }
   if (a === 'perfil-nome') { const ns = perfis(), n = prompt('Nome desta aba:', ns[PERFIL]); if (n && n.trim()) { ns[PERFIL] = n.trim().slice(0, 18); ls.set('financeiro-jose-perfis', JSON.stringify(ns)); render(); } return; }
-  if (a === 'tab') { UI.tab = k; if (k === 'ajustes') UI.ajSec = null; window.scrollTo({ top:0 }); render(); entra(); }
+  if (a === 'tab') { // troca de tela com deslize: para a frente ou para trás, conforme a ordem das abas
+    const ord = ['resumo', 'gastos', 'irmao', 'ajustes'], de = ord.indexOf(UI.tab === 'cartao' ? 'resumo' : UI.tab), para = ord.indexOf(k), m = document.querySelector('main');
+    const vai = () => { UI.tab = k; if (k === 'ajustes') UI.ajSec = null; window.scrollTo({ top:0 }); render(); entra(); };
+    if (para !== de && document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.dataset.dir = para > de ? 'frente' : 'tras'; m.classList.add('vt');
+      const t = document.startViewTransition(vai); t.ready.catch(() => {}); t.finished.catch(() => {}).finally(() => m.classList.remove('vt')); // se a animação não puder rodar, a troca acontece do mesmo jeito
+    } else vai();
+  }
   if (a === 'aj-abrir') { UI.ajSec = k; window.scrollTo({ top:0 }); render(); return; }
   if (a === 'aj-voltar') { UI.ajSec = null; window.scrollTo({ top:0 }); render(); return; }
   if (a === 'mes') { UI.mes = k === '0' ? nowKey() : addMonths(UI.mes + '-01', +k).slice(0, 7); render(); }
@@ -2188,9 +2269,10 @@ const Trava = (() => {
   let bio = null;
   const bioP = (async () => { try { return !!(telefone() && window.isSecureContext && window.PublicKeyCredential && navigator.credentials && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()); } catch(e){ return false; } })().then(v => (bio = v));
   const ehBio = () => /^bio|^espera$/.test(st.modo);
+  const CADEADO = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="3"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>';
   const DIGITAL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.2A8 8 0 0 1 20 12c0 2-.1 3.8-.5 5.5M4.6 9.6A8 8 0 0 0 4 12.5c0 1.6-.2 3-.7 4.3M8 20.5c.9-2.4 1.2-5 1.2-8a2.8 2.8 0 0 1 5.6 0c0 3.4-.4 6.2-1.4 8.8M12 12.3c0 3-.3 5.6-1.2 8.2M16.9 17c.1-1 .2-2.3.2-3.8"/></svg>';
   function pintarBio(msg, err){
-    if (!el.querySelector('.tv-logo')) el.innerHTML = `<span class="tv-logo">${moeda3d()}</span><div class="tv-corpo"></div>`;
+    if (!el.querySelector('.tv-lock')) el.innerHTML = `<span class="tv-lock">${CADEADO}</span><div class="tv-corpo"></div>`;
     const corpo = el.querySelector('.tv-corpo'); if (st.modo === 'espera') { corpo.innerHTML = ''; return; }
     const t = { bio:'Destrave com a biometria', 'bio-criar':'Ative a biometria', 'bio-atual':'Confirme sua biometria' }[st.modo];
     const d = st.modo === 'bio-criar' ? 'Toque no botão e confirme com a digital ou o rosto. Ela será pedida sempre que abrir o Financeiro neste telefone.' : st.modo === 'bio' ? 'Financeiro de ' + DONO.nome.split(' ')[0] + '. Toque para usar a digital ou o rosto.' : 'Toque para usar a digital ou o rosto.';
@@ -2222,7 +2304,7 @@ const Trava = (() => {
   const titulo = () => ({ entrar:'Digite seu código', criar:'Crie seu código de acesso', repetir:'Repita o código', atual:'Digite o código atual' })[st.modo];
   function pintar(msg, err){
     if (ehBio()) return pintarBio(msg, err);
-    if (!el.querySelector('.tv-logo')) el.innerHTML = `<span class="tv-logo">${moeda3d()}</span><div class="tv-corpo"></div>`; // a moeda continua girando enquanto digita
+    if (!el.querySelector('.tv-lock')) el.innerHTML = `<span class="tv-lock">${CADEADO}</span><div class="tv-corpo"></div>`;
     el.querySelector('.tv-corpo').innerHTML = `<h2>${titulo()}</h2><p class="tv-sub ${err ? 'err' : ''}">${esc(msg || (st.modo === 'criar' ? PIN_N + ' números. Ele será pedido sempre que abrir o Finanças neste aparelho.' : st.modo === 'entrar' ? 'Financeiro de ' + DONO.nome.split(' ')[0] : ''))}</p>
       <div class="tv-dots">${Array.from({ length:PIN_N }, (_, i) => `<i class="${i < st.dig.length ? 'on' : ''}"></i>`).join('')}</div>
       <div class="tv-pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button type="button" data-tv="${n}">${n}</button>`).join('')}
@@ -2230,8 +2312,12 @@ const Trava = (() => {
   }
   const dots = () => el.querySelectorAll('.tv-dots i').forEach((d, i) => d.classList.toggle('on', i < st.dig.length));
   function erro(msg){ st.dig = ''; pintar(msg, true); const d = el.querySelector('.tv-dots'); d.classList.add('erro'); if (navigator.vibrate) navigator.vibrate(120); }
-  function abrir(modo, extra){ st = Object.assign({ modo, dig:'', tent:0, ate:0 }, extra || {}); el.hidden = false; document.body.classList.add('locked'); pintar(); if (modo === 'bio' && !document.hidden) { const eu = st; setTimeout(() => { if (st === eu) bioTocar(); }, 350); } }
-  function fechar(){ el.hidden = true; el.innerHTML = ''; st = null; if ($('#gate').hidden) document.body.classList.remove('locked'); }
+  function abrir(modo, extra){ st = Object.assign({ modo, dig:'', tent:0, ate:0 }, extra || {}); clearTimeout(el._t); el.classList.remove('sai'); el.hidden = false; document.body.classList.add('locked'); pintar(); if (modo === 'bio' && !document.hidden) { const eu = st; setTimeout(() => { if (st === eu) bioTocar(); }, 350); } }
+  function fechar(){ // destrava: a tela sobe e sai, como no iPhone, e o app entra por baixo
+    st = null; if ($('#gate').hidden) document.body.classList.remove('locked');
+    el.classList.add('sai'); entra();
+    const t = el._t = setTimeout(() => { if (el._t === t && !st) { el.hidden = true; el.innerHTML = ''; el.classList.remove('sai'); } }, 460);
+  }
   async function completo(){
     const pin = st.dig;
     if (st.modo === 'entrar' || st.modo === 'atual') {
